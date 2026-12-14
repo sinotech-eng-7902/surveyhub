@@ -1,0 +1,58 @@
+.home200{display:flex;align-items:center;padding:0;border:0;background:transparent;cursor:pointer;max-width:100%}
+.home200:focus-visible,.all200:focus-visible,#top200:focus-visible{outline:3px solid #3274ce;outline-offset:3px}
+#top200{position:fixed;right:clamp(16px,3vw,38px);bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;border-radius:50%;width:46px;height:46px;border:1px solid #d4e0f0;background:white;color:#174f90;font:24px/1 Arial;box-shadow:0 5px 18px #17365525;cursor:pointer}
+#top200:hover{background:#eff6ff}
+#dashboardPanel .dashboardGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#dashboardPanel .dashboardGrid>.card{margin:0;min-width:0;grid-column:auto}
+#dashboardPanel .dashboardCurrentCard:only-child,#dashboardPanel .dashboardCurrentCard:has(+[hidden]){grid-column:1/-1}
+#progress200:not([hidden]){display:flex;flex-direction:column;gap:16px}
+#progress200 h2{margin:0}
+#progress200 button{align-self:flex-end;margin-top:auto}
+.bars200{max-height:248px;overflow:auto;padding:4px 6px 4px 0;display:grid;gap:15px}
+.dept200{display:grid;grid-template-columns:minmax(64px,1fr) minmax(60px,2fr) auto;align-items:center;gap:12px;font-size:14px;overflow-wrap:anywhere;color:#304866}
+.dept200 b{font-variant-numeric:tabular-nums;font-size:13px}
+.dept200 div{height:8px;background:#e9eff6;border-radius:8px}
+.dept200 i{display:block;height:100%;background:#11827c;border-radius:inherit}
+#admin .search200{position:relative;display:block;min-width:0;flex:1;align-self:end;margin-top:7px;max-width:100%}
+#admin .search200 input{width:100%;margin:0;min-width:0;padding-left:36px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23567898' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") no-repeat 11px center/17px;border-radius:10px}
+#admin .search200>span{position:absolute;top:50%;left:32px;transform:translateY(-50%);pointer-events:none;color:#536a83;background:white;padding:0 5px;font-size:14px;transition:top .16s,font-size .16s;line-height:1.2;white-space:nowrap}
+#admin .search200 input:is(:focus,:not(:placeholder-shown))+span{top:0;color:#175ca5;font-size:12px}
+#admin .btn{transition:background-color .17s,box-shadow .17s,transform .17s}
+#admin :is(th,td):has(.miniActions){text-align:center}
+#admin td .miniActions{justify-content:center}
+.opt200{display:flex;align-items:center;gap:7px;margin:10px 0;font-size:14px}
+.opt200 input{width:17px;height:17px}
+.all200{background:transparent;border:0;padding:8px 0;margin-bottom:6px;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-weight:600}
+#publicForm .choiceList label{transition:box-shadow .15s,background-color .15s;min-height:44px}
+#publicForm .choiceList label:has(input:checked){box-shadow:inset 0 0 0 1.5px currentColor}
+@media(hover:hover){#admin .btn:not(:disabled):hover{box-shadow:0 3px 10px #1439651c}#publicForm .choiceList label:hover{box-shadow:inset 0 0 0 1px currentColor}}
+@keyframes grow200{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){.dept200 i,#dashboardPanel .metricProgress>*,#resultsPanel .barList [style*="width:"]{transform-origin:left;animation:grow200 .85s ease-out}}
+@media(max-width:900px){#dashboardPanel .dashboardGrid{grid-template-columns:minmax(0,1fr)}.dept200{gap:7px}.dashboardActions{flex-wrap:wrap}}
+@media(max-width:480px){#publicForm .questionCard{padding:16px}#top200{width:40px;height:40px;bottom:80px}.dept200 b{font-size:12px}}
+
+#admin .missingToolsV179{display:grid;grid-template-columns:minmax(160px,2fr) repeat(2,minmax(110px,1fr));align-items:end;gap:12px}
+#admin .missingToolsV179 label{min-width:0}
+#admin .missingToolsV179 select,#admin .missingToolsV179 input{max-width:100%;width:100%}
+#group200{margin:6px 0 10px}
+#missing200{color:#92400e;font-size:14px}
+#timing200{margin:0 0 10px}
+.recipientPanelV192 label[hidden]{display:none!important}
+@media(max-width:760px){#admin .missingToolsV179{grid-template-columns:repeat(2,minmax(0,1fr))}#admin .missingToolsV179 label:first-child{grid-column:1/-1}}
+
+#admin table th.center200,#admin table:has(th.center200) td:last-child{text-align:center}
+#admin table:has(th.center200) td:last-child>div{justify-content:center}
+body[data-front-theme] .frontMain>.formHero:is(.heroStyleSideV188,.heroStyleCompactV188) .frontDescriptionV156,body[data-front-theme] .frontMain>.formHero:is(.heroStyleSideV188,.heroStyleCompactV188) .frontDescriptionV156 *{color:var(--front-text)}
+body[data-front-theme] .frontMain>.formHero.heroStyleBannerV188 .frontDescriptionV156 *{color:var(--front-hero-text)}
+#admin .dashboardCurrentCard{display:flex;flex-direction:column}
+#admin .dashboardCurrentCard .dashboardActions{margin-top:auto;padding-top:16px;justify-content:flex-end}
+#progress200 .bars200{background:#f7faff;border:1px solid #dae5f2;border-radius:12px;padding:18px;min-height:120px;align-content:center;flex:1}
+#admin .progress200>.btn{background:#0d746f;color:#fff;border-color:#0d746f}
+#admin .progress200>.btn:hover{background:#095e5a}
+@media(max-width:480px){#progress200 .bars200{padding:12px}.dept200{grid-template-columns:minmax(55px,1fr) minmax(44px,1fr) auto}}
+
+#localQR200{padding:16px;background:white;max-width:100%;box-sizing:border-box}
+#localQR200 img,#localQR200 canvas{width:100%;max-width:192px;height:auto;box-sizing:border-box;padding:0;border:0}
+.shareCenterV192 .btn[hidden]{display:none!important}
+#admin .headActions .iconOnlyButton{position:relative}
+@media(hover:hover){#admin .headActions .iconOnlyButton:hover:after{content:attr(aria-label);position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#203856;color:white;font-size:13px;white-space:nowrap;border-radius:7px;padding:5px 10px;z-index:15}}

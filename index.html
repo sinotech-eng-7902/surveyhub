@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>公司通用問卷調查系統 v1.95</title>
+  <title>公司通用問卷調查系統 v2.00</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <link rel="stylesheet" href="css/app.css?v=1.95">
+  <link rel="stylesheet" href="css/app.css?v=2.00">
+<link rel="stylesheet" href="css/experience.css?v=2.00">
 </head>
 <body class="appBooting" aria-busy="true">
   <div id="appBootScreen" class="appBootScreen" role="status" aria-live="polite">
@@ -30,7 +31,7 @@
   <div id="admin" class="adminShell admin">
     <div class="layout">
     <aside class="sidebar side topNav">
-      <div class="ab"><img class="topBrandLogo" src="assets/company-logo.png" alt="環興科技股份有限公司"></div>
+      <div class="ab"><button type="button" class="home200" title="回到儀表板" aria-label="回到儀表板" onclick="showPanel('dashboardPanel')"><img class="topBrandLogo" src="assets/company-logo.png" alt="環興科技股份有限公司"></button></div>
       <div class="topNavLinks">
         <button class="nav active" onclick="showPanel('dashboardPanel',this)">儀表板</button>
         <details id="surveyWorkNavGroup" class="navGroup topNavGroup">
@@ -61,13 +62,7 @@
         <div class="adminTools headActions">
           <select id="activeFormSelect" onchange="selectForm(this.value)"></select>
           <button id="refreshAdminBtn" class="toolBtn iconOnlyButton" onclick="refreshAdminView()" title="重新整理資料" aria-label="重新整理資料"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M19 11a7.5 7.5 0 1 0 .2 3"></path></svg></button>
-          <details id="adminMoreMenu" class="adminMoreMenu">
-            <summary title="更多操作" aria-label="更多操作">•••</summary>
-            <div class="adminMoreMenuPanel">
-              <button class="btn" onclick="copyFormLink();document.getElementById('adminMoreMenu').open=false">複製問卷網址</button>
-              <button class="btn" onclick="copyAdminLink();document.getElementById('adminMoreMenu').open=false">複製管理網址</button>
-            </div>
-          </details>
+          <button type="button" class="toolBtn iconOnlyButton" title="分享問卷" aria-label="分享問卷" id="share200" onclick="openShareCenterV192()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
           <button class="toolBtn frontViewButton" onclick="showFront()">預覽問卷</button>
         </div>
       </header>
@@ -81,6 +76,7 @@
         </div>
         <div class="dashboardGrid">
           <div class="card dashboardCurrentCard"><div class="sectionHead"><div><h2>目前問卷</h2><p id="dashCurrentNote">請先選擇問卷。</p></div></div><div id="dashboardCurrent"></div><div class="buttonRow dashboardActions"><button class="btn primary" onclick="openNewFormSafely()">建立問卷</button><button class="btn success" onclick="showPanel('resultsPanel')">查看填寫結果</button></div></div>
+          <div class="card progress200" id="progress200" hidden></div>
         </div>
       </section>
 
@@ -109,7 +105,7 @@
         <div class="card"><div class="sectionHead"><div><h2>填寫結果</h2><p id="resultCaption">請先選擇問卷。</p></div><div class="buttonRow resultHeaderActionsV169"><button class="btn" onclick="openNotificationCenterV192('result')">結果通知</button><button class="btn" onclick="copyFormLink()">複製問卷網址</button><details id="resultExportMenuV169" class="resultExportMenuV169"><summary class="btn success">匯出 Excel <span aria-hidden="true">⌄</span></summary><div class="resultExportMenuPanelV169"><button type="button" onclick="document.getElementById('resultExportMenuV169').open=false;exportResults()"><b>完整統計報表</b><small>統計、選項填答名單、進度與回覆明細</small></button><button type="button" onclick="document.getElementById('resultExportMenuV169').open=false;exportFilteredResults()"><b>目前篩選明細</b><small>依搜尋、部門與排序條件匯出</small></button><button data-member-export-v169 type="button" hidden onclick="document.getElementById('resultExportMenuV169').open=false;exportCompletionProgressV169()"><b>填寫進度</b><small>應填、已填、未填與完成率</small></button><button data-member-export-v169 type="button" hidden onclick="document.getElementById('resultExportMenuV169').open=false;exportMissingMembers()"><b>未填寫名單</b><small>依目前部門篩選匯出</small></button></div></details></div></div><div id="resultViewTabsV170" class="resultViewTabsV170 resultViewTabsV171" role="tablist" aria-label="結果檢視方式"><button type="button" role="tab" data-result-view-v170="summary" aria-selected="true" onclick="setResultViewV170('summary',this)">統計摘要</button><button type="button" role="tab" data-result-view-v170="question" aria-selected="false" onclick="setResultViewV170('question',this)">依題查看</button><button type="button" role="tab" data-result-view-v170="individual" aria-selected="false" onclick="setResultViewV170('individual',this)">逐份查看</button><button type="button" role="tab" data-result-view-v170="details" aria-selected="false" onclick="setResultViewV170('details',this)">回覆明細</button></div><div id="resultAnalysis" class="resultViewPanelV170" role="tabpanel"></div><div id="resultQuestionViewV170" class="resultViewPanelV170" role="tabpanel" hidden></div><div id="resultIndividualViewV170" class="resultViewPanelV170" role="tabpanel" hidden><div id="resultIndividualNavigatorV170"></div></div><div id="resultDetailViewV171" class="resultViewPanelV170" role="tabpanel" hidden><div class="resultDetailHead"><h3>回覆明細</h3><p>可搜尋、篩選、排序、修正或刪除個別回覆。</p></div><div id="resultsTable"></div></div></div>
       </section>
       <section id="progressPanel" class="panel">
-        <div class="card"><div class="sectionHead"><div><h2>填寫追蹤</h2><p id="progressCaptionV171">查看人員填寫狀態，並可協助未填人員完成問卷。</p></div><div class="buttonRow"><button class="btn primary" type="button" onclick="openNotificationCenterV192('reminder')">信件通知</button><button class="btn success" type="button" onclick="exportCompletionProgressV169()">匯出填寫進度</button><button class="btn" type="button" onclick="exportMissingMembers()">匯出未填名單</button></div></div><section id="missingResponsesPanel" class="missingPanel progressMissingPanelV171"><div class="missingPanelHead"><div><h3>未填寫人員名單</h3><p id="missingCaption">依本問卷指定部門與啟用人員計算。</p></div></div><div class="missingTools missingToolsV179"><label>搜尋<input id="missingSearchV179" type="search" placeholder="搜尋姓名、部門或員工編號" oninput="renderMissingMembers(activeForm())"></label><label>部門<select id="missingDepartmentFilter" onchange="renderMissingMembers(activeForm())"><option value="">全部部門</option></select></label></div><div id="completionStats" class="completionStats"></div><div id="missingMembersTable"></div></section></div>
+        <div class="card"><div class="sectionHead"><div><h2>填寫追蹤</h2><p id="progressCaptionV171">查看人員填寫狀態，開放期間可協助填寫。</p></div><div class="buttonRow"><button class="btn primary" type="button" onclick="openNotificationCenterV192('reminder')">信件通知</button><button class="btn success" type="button" onclick="exportCompletionProgressV169()">匯出填寫進度</button><button class="btn" type="button" onclick="exportMissingMembers()">匯出未填名單</button></div></div><section id="missingResponsesPanel" class="missingPanel progressMissingPanelV171"><div class="missingPanelHead"><div><h3>填寫名單</h3><p id="missingCaption">依本問卷指定部門與啟用人員計算。</p></div></div><div class="missingTools missingToolsV179"><label>搜尋<input id="missingSearchV179" type="search" placeholder="搜尋姓名、部門或員工編號" oninput="renderMissingMembers(activeForm())"></label><label>部門<select id="missingDepartmentFilter" onchange="renderMissingMembers(activeForm())"><option value="">全部部門</option></select></label><label>填寫狀態<select id="tracking200" onchange="renderMissingMembers(activeForm())"><option value="missing">未填寫</option><option value="filled">已填寫</option><option value="expected">全部狀態</option></select></label></div><div id="completionStats" class="completionStats"></div><div id="missingMembersTable"></div></section></div>
       </section>
     </main>
     </div>
@@ -154,10 +150,10 @@
   </div>
   <div id="pageLoading" class="pageLoading" hidden><div>處理中…</div></div>
   <script src="js/config.js?v=1.58"></script>
-  <script src="js/app.js?v=1.91"></script>
-  <script src="js/app-guards.js?v=1.91"></script>
+  <script src="js/app.js?v=2.00"></script>
+  <script src="js/app-guards.js?v=2.00"></script>
   <script src="js/modules/form-schema.js?v=1.91"></script>
-  <script src="js/modules/notification-tools.js?v=1.95"></script>
+  <script src="js/modules/notification-tools.js?v=2.00"></script>
   <script src="js/modules/front-sections.js?v=1.91"></script>
   <script src="js/modules/publish-workflow.js?v=1.91"></script>
   <script src="js/modules/editor-drafts.js?v=1.91"></script>
@@ -169,9 +165,13 @@
   <script src="js/modules/front-theme-meta.js?v=1.91"></script>
   <script src="js/modules/front-response-ux.js?v=1.91"></script>
   <script src="js/modules/list-performance.js?v=1.91"></script>
-  <script src="js/modules/notification-center.js?v=1.95"></script>
+  <script src="js/modules/notification-center.js?v=2.00"></script>
   <script src="js/modules/form-version-history.js?v=1.91"></script>
-  <script src="js/modules/share-center.js?v=1.91"></script>
+  <script src="js/qrcode.js?v=2.00"></script>
+  <script src="js/modules/share-center.js?v=2.00"></script>
+  <button type="button" id="top200" hidden aria-label="回到頂端" title="回到頂端" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">↑</button>
+  <script src="js/modules/experience.js?v=2.00"></script>
+  <script>if(typeof window.startUniversalApp==='function')window.startUniversalApp();</script>
 </body>
 </html>
 

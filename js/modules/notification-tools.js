@@ -27,6 +27,7 @@
       assets.forEach(function(asset){parts.push('--'+related,'Content-Type: '+asset.type+'; name="'+asset.name+'"','Content-Transfer-Encoding: base64','Content-ID: <'+asset.cid+'>','Content-Disposition: inline; filename="'+asset.name+'"','',asset.data,'')});
       parts.push('--'+related+'--','');eml=parts.join('\r\n');
     }else eml=headers.concat(['Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',foldBase64(utf8Base64(plain)),'']).join('\r\n');
+    if(options.valid&&!options.valid())throw Error('資料已變更，請再次確認信件。');
     var blob=new Blob([eml],{type:'message/rfc822'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=safeFilename(options.filename)+'.eml';a.click();setTimeout(function(){URL.revokeObjectURL(url)},1000);return recipients.length;
   }
   global.SurveyNotificationToolsV194={downloadEml:downloadEml,address:address,encodedHeader:encodedHeader,stripHtml:stripHtml};

@@ -184,5 +184,5 @@ async function cancelEdit(){
   await showPanel('formsPanel');
 }
 
-if(typeof window.startUniversalApp==='function')window.startUniversalApp();
+
 
