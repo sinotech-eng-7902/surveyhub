@@ -1160,24 +1160,6 @@
     opacity: 1
 }
 
-/* 2. Active top navigation indicator (desktop & mobile) */
-.adminShell .topNavLinks>.nav.active,
-.adminShell .topNavLinks>.nav.active:not(:hover):not(:focus-visible),
-.adminShell .topNavGroup:has(.nav.active)>summary,
-.adminShell .topNavGroup:has(.nav.active):not([open])>summary:not(:hover):not(:focus-visible) {
-    background: var(--ui-primary-soft);
-    color: var(--ui-primary-ink);
-    font-weight: 700;
-    box-shadow: inset 0 -2px 0 var(--ui-primary);
-}
-
-.adminShell .topNavMenu .nav.active,
-.adminShell .topNavMenu .nav.active:not(:hover):not(:focus-visible) {
-    background: var(--ui-primary-soft);
-    color: var(--ui-primary-ink);
-    font-weight: 700;
-}
-
 /* 3. Hide global survey switcher on non-survey views and new-form creation */
 #admin:is([data-active-panel="membersPanel"], [data-active-panel="review201"], [data-active-panel="trashPanel"]) .adminHead .adminTools,
 #admin[data-active-panel="editorPanel"][data-editor-mode="new"] .adminHead .adminTools {
@@ -1762,5 +1744,548 @@
     /* Balanced 5-column rows for 6–10 point scale questions on phones */
     .frontShell .scaleQuestion .scaleOptions:has(.scaleOption:nth-child(6)) {
         grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* === v2.06 Tier-1 Parity with Dining Survey v10.81 === */
+
+/* A. Notification Bell & Drawer */
+.notificationBellV206 {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #dce5ed;
+    border-radius: 50%;
+    background: #fff;
+    color: #526b86;
+    cursor: pointer;
+    transition: border-color .15s, background-color .15s, color .15s;
+}
+
+.notificationBellV206:hover,
+.notificationBellV206[aria-expanded="true"] {
+    border-color: #8fb8d8;
+    background: #f3f8fd;
+    color: #155b91;
+}
+
+.notificationBellV206 svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.notificationBadgeV206 {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #d83b3b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.notificationBadgeV206[hidden] {
+    display: none !important;
+}
+
+.notificationPanelV206 {
+    position: fixed;
+    top: 72px;
+    right: 22px;
+    z-index: 10040;
+    width: min(420px, calc(100vw - 24px));
+    max-height: min(620px, calc(100dvh - 92px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #dbe5ee;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 22px 55px rgba(26, 45, 68, .22);
+}
+
+.notificationPanelV206[hidden] {
+    display: none !important;
+}
+
+.notificationHeadV206 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px 13px;
+    border-bottom: 1px solid #e5ebf1;
+}
+
+.notificationHeadV206 h2 {
+    margin: 0;
+    color: #17334f;
+    font-size: 18px;
+}
+
+.notificationHeadV206 p {
+    margin: 4px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.notificationCloseV206 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #40546c;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.notificationCloseV206:hover {
+    background: #e2eaf3;
+}
+
+.notificationListV206 {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 8px;
+}
+
+.notificationItemV206 {
+    display: block;
+    width: 100%;
+    padding: 12px 13px;
+    border: 0;
+    border-bottom: 1px solid #edf1f5;
+    border-radius: 9px;
+    background: #fff;
+    color: #18334f;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .14s;
+}
+
+.notificationItemV206:last-child {
+    border-bottom: 0;
+}
+
+.notificationItemV206:hover {
+    background: #f5f9fd;
+}
+
+.notificationItemV206.unread {
+    background: #eef6ff;
+}
+
+.notificationItemV206.unread:before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 7px 2px 0;
+    border-radius: 50%;
+    background: #235fbd;
+}
+
+.notificationItemV206 strong {
+    display: inline;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.notificationItemV206 span {
+    display: block;
+    margin-top: 4px;
+    color: #344d67;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.notificationItemV206 time {
+    display: block;
+    margin-top: 5px;
+    color: #7a8b9f;
+    font-size: 12px;
+}
+
+.notificationEmptyV206 {
+    padding: 40px 20px;
+    text-align: center;
+    color: #718096;
+}
+
+.notificationEmptyV206 b {
+    display: block;
+    margin-bottom: 6px;
+    color: #304961;
+    font-size: 15px;
+}
+
+.notificationFocusV206 td {
+    background: #fff7d6 !important;
+}
+
+.notificationFocusV206 td:first-child {
+    box-shadow: inset 4px 0 #e0a51b;
+}
+
+.notificationFocusEnterV206 td {
+    animation: notificationFocusCellV206 1.1s ease;
+}
+
+@keyframes notificationFocusCellV206 {
+    0% { background: #ffe58d; }
+    55% { background: #fff2b8; }
+    100% { background: #fff7d6; }
+}
+
+/* B. Refined Dashboard 4 Stat Cards (icons, color accents, clickable shortcuts) */
+#dashboardPanel .dashboardMetrics .metricCard206 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 18px 20px;
+    border: 1px solid #dbe5f1;
+    border-radius: 14px;
+    background: #fff;
+    transition: box-shadow .16s, border-color .16s, background-color .16s;
+}
+
+#dashboardPanel .metricFilled206 { --m-ink: #2261c7; --m-wash: #ebf3ff; }
+#dashboardPanel .metricTotal206 { --m-ink: #574ebd; --m-wash: #f0efff; }
+#dashboardPanel .metricRate206 { --m-ink: #067954; --m-wash: #e4f7ee; }
+#dashboardPanel .metricMissing206 { --m-ink: #b65110; --m-wash: #fff1e3; }
+
+#dashboardPanel .metricCard206 .metricIcon206 {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--m-wash, #ebf3ff);
+    color: var(--m-ink, #2261c7);
+}
+
+#dashboardPanel .metricCard206 .metricIcon206 svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#dashboardPanel .metricCard206>b {
+    font-size: 28px;
+    line-height: 1.3;
+    color: #143359;
+    font-variant-numeric: tabular-nums;
+    padding-right: 44px;
+}
+
+#dashboardPanel .metricCard206>span:not(.metricIcon206):not(.metricProgress) {
+    margin-top: 4px;
+    color: #506582;
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+#dashboardPanel .metricCard206 .metricProgress {
+    width: 100%;
+    height: 7px;
+    margin-top: 11px;
+    border-radius: 999px;
+    background: #e6eef7;
+    overflow: hidden;
+}
+
+#dashboardPanel .metricCard206 .metricProgress>i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--m-ink, #067954);
+}
+
+#dashboardPanel .metricCard206.isClickable206 {
+    cursor: pointer;
+}
+
+#dashboardPanel .metricCard206.isClickable206>span:not(.metricIcon206):not(.metricProgress)::after {
+    content: '';
+    display: inline-block;
+    vertical-align: 2px;
+    margin-left: 7px;
+    width: 6px;
+    height: 6px;
+    border: solid var(--m-ink, #2261c7);
+    border-width: 1.6px 1.6px 0 0;
+    transform: rotate(45deg);
+}
+
+#dashboardPanel .metricCard206.isClickable206:focus-visible {
+    outline: 3px solid #2466d4;
+    outline-offset: 2px;
+}
+
+#dashboardPanel .metricCard206.isClickable206:active {
+    background: var(--m-wash, #ebf3ff);
+}
+
+@media(hover:hover) and (pointer:fine) {
+    #dashboardPanel .metricCard206.isClickable206:hover {
+        border-color: var(--m-ink, #2261c7);
+        box-shadow: 0 6px 16px rgba(25, 61, 120, .09);
+    }
+
+    #dashboardPanel .metricCard206.isClickable206:hover>span:not(.metricIcon206):not(.metricProgress) {
+        color: var(--m-ink, #2261c7);
+    }
+}
+
+/* C. Status Dot Pills + Modal Backdrop Blur & Smooth Entrance */
+#admin .statePill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#admin .statePill::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+}
+
+.modalMask:not(#loginMask) {
+    background-color: rgba(19, 34, 57, .44);
+    backdrop-filter: blur(2px);
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .modalMask:not(#loginMask)>:is(.dialogCard, .responseEditCard, .memberImportReviewCard, .publishReviewCardV183, .templatePickerCardV185, .questionImportCardV185),
+    .notificationPanelV206:not([hidden]) {
+        animation: managementDialogEnter206 .2s ease-out;
+    }
+}
+
+@keyframes managementDialogEnter206 {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* D. Cross-page shortcuts, Permission Legend, and 4-Step Mail Guide */
+.adminRelatedNav206 {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: -4px 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e4ebf2;
+}
+
+.adminRelatedNav206[hidden] {
+    display: none !important;
+}
+
+.adminSectionNavButton206 {
+    min-height: 36px;
+    padding: 7px 13px;
+    border: 1px solid #cad8e7;
+    border-radius: 10px;
+    background: #fff;
+    color: #244b76;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color .16s, background-color .16s, color .16s;
+}
+
+.adminSectionNavButton206:hover {
+    border-color: #8eb2d9;
+    background: #f1f7fd;
+    color: #123f70;
+}
+
+.permissionLegend206 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 0 14px;
+}
+
+.permissionLegend206>div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px 14px;
+    border: 1px solid #dce6ef;
+    border-radius: 11px;
+    background: #f8fafc;
+}
+
+.permissionLegend206 b {
+    color: #1e4e7a;
+    font-size: 13.5px;
+}
+
+.permissionLegend206 span {
+    color: #5b7188;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.mailSteps206 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.mailSteps206 li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #dce6ef;
+    border-radius: 11px;
+    background: #f8fafc;
+    color: #476078;
+}
+
+.mailSteps206 span {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    place-items: center;
+    border-radius: 50%;
+    background: #dcebf9;
+    color: #184d80;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.mailSteps206 b {
+    font-size: 12.5px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width:760px) {
+    .permissionLegend206 {
+        grid-template-columns: 1fr;
+    }
+
+    .mailSteps206 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:680px) {
+    .adminShell .topUserArea {
+        display: flex !important;
+        align-items: center;
+        gap: 6px !important;
+    }
+
+    .notificationBellV206 {
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .notificationBellV206 svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .notificationPanelV206 {
+        top: 56px;
+        right: 10px;
+        width: calc(100vw - 20px);
+        max-height: calc(100dvh - 70px);
+    }
+
+    .adminRelatedNav206 {
+        justify-content: stretch;
+        margin: 0 0 12px;
+    }
+
+    .adminSectionNavButton206 {
+        width: 100%;
+    }
+
+    /* On phones, mail modal already has dedicated Edit/Preview switcher; hide steps bar to save space */
+    .mailSteps206 {
+        display: none;
+    }
+
+    /* 2x2 dashboard stat cards on mobile (matches Dining Survey v10.71) */
+    #dashboardPanel .dashboardMetrics {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    #dashboardPanel .dashboardMetrics .metricCard206 {
+        padding: 13px 12px;
+    }
+
+    #dashboardPanel .metricCard206 .metricIcon206 {
+        top: 12px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+    }
+
+    #dashboardPanel .metricCard206 .metricIcon206 svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #dashboardPanel .metricCard206>b {
+        font-size: 22px;
+        padding-right: 34px;
+    }
+
+    #dashboardPanel .metricCard206>span:not(.metricIcon206):not(.metricProgress) {
+        font-size: 13px;
     }
 }
