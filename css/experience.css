@@ -56,3 +56,12 @@ body[data-front-theme] .frontMain>.formHero.heroStyleBannerV188 .frontDescriptio
 .shareCenterV192 .btn[hidden]{display:none!important}
 #admin .headActions .iconOnlyButton{position:relative}
 @media(hover:hover){#admin .headActions .iconOnlyButton:hover:after{content:attr(aria-label);position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#203856;color:white;font-size:13px;white-space:nowrap;border-radius:7px;padding:5px 10px;z-index:15}}
+
+#reviewNav201[hidden],#more201[hidden]{display:none!important}
+#entries201 article{padding:16px 0;border-top:1px solid #dae5f1;overflow-wrap:anywhere}
+#entries201 small{color:#516986}
+#review201 summary{color:#175692;cursor:pointer;margin:10px 0}
+.compare201{display:grid;grid-template-columns:1fr 2fr 2fr;line-height:1.6;border:1px solid #dae5f1;border-radius:12px;overflow:hidden}
+.compare201>*{padding:10px;background:#f6f9fc;border-bottom:1px solid #dde7f0;white-space:pre-wrap;min-width:0}
+.compare201>:nth-child(3n+2){background:#fff8e7}
+.compare201>:nth-child(3n){background:#edf9f6}

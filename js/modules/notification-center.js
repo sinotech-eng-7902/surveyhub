@@ -48,7 +48,7 @@
     const same=()=>currentUser?.uid===uid&&mask===$('notificationCenterMaskV194')&&id===activeFormId&&canManageForm(id);
     if(!same()||!snap.exists||before!==selection())throw Error('問卷或草稿已變更，請重新確認。');
     const latest={...snap.data(),id};
-    if(latest.title!==f.title||latest.deadline!==f.deadline||status!==effectiveState(latest)||latest.identityMode!==f.identityMode)
+    if(latest.privateRev!==f.privateRev||latest.title!==f.title||latest.deadline!==f.deadline||status!==effectiveState(latest)||latest.identityMode!==f.identityMode)
       throw Error('問卷設定或期限已變更，請先保留自訂文字並重新整理。');
     const prior=[...document.querySelectorAll('.notificationRecipientV194')];
     const picked=new Set(prior.filter(x=>x.checked).map(x=>x.value));
@@ -85,7 +85,7 @@
     $('missing200').textContent=missing.length?'缺少公司信箱，已排除 '+missing.length+' 人（'+missing.map(m=>m.name).join('、')+'）。':'';
     var list=candidates.filter(m=>memberCompanyEmail(m)),box=$('notificationRecipientsV194'),count=$('notificationRecipientCountV194');if(count)count.textContent=list.length+' 人';if(box)box.innerHTML=list.length?list.map(function(m){return'<label title="'+attr(memberCompanyEmail(m))+'"><input class="notificationRecipientV194" type="checkbox" value="'+attr(m.id)+'" checked onchange="updateNotificationRecipientCountV194()"><span>'+esc(memberDepartmentName(m)+'-'+(m.name||''))+'</span></label>'}).join(''):'<p class="emptyStateV192">目前沒有具公司信箱的適用收件者。</p>';
     box.querySelectorAll('input').forEach((input,i)=>{const m=list[i];input.mailRecipient={department:memberDepartmentName(m),name:m.name||'',email:memberCompanyEmail(m)}});
-    updateRecipientCount()}
+    Admin203.mail();updateRecipientCount()}
   function updateRecipientCount(){var n=document.querySelectorAll('.notificationRecipientV194:checked').length;if($('notificationRecipientCountV194'))$('notificationRecipientCountV194').textContent=n+' 人';if($('download200'))$('download200').disabled=busy||!n||!!reason(activeForm(),currentType())}
   function updatePreview(){var f=activeForm();if(!f||!$('notificationPreviewBodyV194'))return;$('notificationPreviewSubjectV194').textContent=replaceVariables($('notificationSubjectV194').value,f)||'尚未輸入主旨';$('notificationPreviewBodyV194').innerHTML=bodyHtml(f,currentTheme(),false)}
   function applyTemplate(type){var f=activeForm(),t=template(f,type);if(!f||!t)return;$('notificationSubjectV194').value=t.subject;editor().innerHTML=plainToHtml(t.body);renderRecipients(f,type);updatePreview()}

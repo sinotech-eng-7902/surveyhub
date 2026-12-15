@@ -1,0 +1,45 @@
+#workspace202{--accent202:#116b61;display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#workspace202 p,#hint202{margin:0;font-size:14px;line-height:1.65;color:#48617c}
+#workspace202 [hidden],#hint202[hidden],.identitySettings [hidden],.combo202 [hidden],#formMembersPanel button[hidden]{display:none!important}
+.bar202{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.bar202 :is(strong,h2,h3,span):first-child{margin:0 auto 0 0}
+.bar202 :is(input,select){width:auto;min-width:0;max-width:100%;flex:1 1 155px}
+.stats202,.picks202{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats202>div,.pick202{display:grid;gap:6px;text-align:left;border:1px solid #dbe6f2;background:#f5f9fe;border-radius:14px;color:#365474;padding:16px;font-size:14px}
+.stats202 b,.pick202 b{font-size:22px;color:#153c63;font-weight:650}
+#error202{color:#ac331b;font-size:14px}#error202:empty{display:none}
+#list202 .bar202{margin-top:14px}
+.consent202{display:flex;align-items:center;gap:8px;cursor:pointer}
+.consent202 input{width:18px;height:18px;margin:0}
+.person202{width:min(92vw,430px);margin:auto;padding:24px;border:1px solid #dde6f0;border-radius:20px;color:#12385c;max-height:85dvh;box-shadow:0 16px 64px #0d243931}
+.person202::backdrop{background:#112b4680}
+.person202 form,.person202 label{display:grid;gap:12px}
+.person202 h2{font-size:20px;margin:0}
+.answers202{width:min(92vw,660px)}.answers202 .bar202{margin-bottom:16px}
+#progress200 .dept200[role=button]{cursor:pointer;border-radius:8px;padding:7px;transition:background .16s}
+#progress200 .dept200[role=button]:is(:hover,:focus-visible){background:#edf5ff;outline:2px solid #cfdef5}
+.summary202{border-top:1px solid #dce6f3;margin-top:20px;padding-top:18px}
+.picks202{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}
+#progress200 .pick202{position:relative;overflow:hidden;cursor:pointer;overflow-wrap:anywhere;background:#f2faf8;border:1px solid #cde6e3;color:#12655e;transition:box-shadow .18s}
+#progress200 .pick202:hover{box-shadow:0 4px 10px #114e6720}
+.pick202 i{height:4px;position:absolute;bottom:0;left:0;background:#128277}
+#progress200 .pending202{background:#fff9ef;border-color:#f3e6ce;color:#8d5314}
+.combo202{position:relative;min-width:0}.combo202 input{width:100%;padding-right:34px}
+.combo202:after{content:"";position:absolute;bottom:20px;right:16px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);width:7px;height:7px;pointer-events:none}
+#options202{position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:min(235px,35dvh);overflow:auto;z-index:30;border:1px solid #cfddec;border-radius:12px;background:white;color:#173354;box-shadow:0 10px 28px #102e5226;padding:5px}
+#options202>div{padding:12px;cursor:pointer;border-radius:8px}
+#options202>div:is(:hover,[aria-selected=true]){background:#eaf3ff;color:#174a94}
+.identityCard:has(.combo202){overflow:visible!important;position:relative;z-index:5}
+.identityGrid{align-items:end}
+@media(max-width:620px){.stats202{gap:6px}.stats202>div{padding:10px 6px;text-align:center;font-size:13px}.stats202 b{font-size:19px}.identityGrid{grid-template-columns:1fr!important}.bar202 button{flex:auto}.bar202 strong{width:100%}#list202 .tableWrap{overflow-x:auto}#list202 table{min-width:535px}.person202{padding:16px}.picks202{gap:8px}}
+
+@media(max-width:620px){
+ #list202 table,#list202 tbody,#list202 .tableWrap{display:block;width:100%;min-width:0;overflow:visible}
+ #list202 thead{display:none}
+ #list202 tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;border:1px solid #dae5ef;border-radius:12px;padding:12px;margin-bottom:10px;background:white}
+ #list202 tbody td{min-width:0;white-space:normal;overflow-wrap:anywhere;padding:3px;border:0;text-align:left}
+ #list202 tbody td:nth-child(3){grid-area:1/1;font-weight:650}
+ #list202 tbody td:nth-child(2){grid-area:1/2;text-align:right}
+ #list202 tbody td:nth-child(4),#list202 tbody td:nth-child(5){grid-column:1/-1}
+ #list202 tbody td:nth-child(4){color:#4c6379;font-size:14px}
+}

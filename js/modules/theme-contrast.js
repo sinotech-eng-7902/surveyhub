@@ -4,11 +4,11 @@
 
   var HERO_PRESETS_V189={
     appleWhite:{bg:'linear-gradient(135deg,#ffffff,#f8fbfe)',text:'#08264a'},
-    oceanBlue:{bg:'linear-gradient(135deg,#135f75,#168a87)',text:'#ffffff'},
+    oceanBlue:{bg:'linear-gradient(135deg,#135f75,#117b79)',text:'#ffffff'},
     sunnyOrange:{bg:'linear-gradient(135deg,#fffaf2,#f3e3cb)',text:'#563719'},
     forestGreen:{bg:'linear-gradient(135deg,#285f4e,#3f8069)',text:'#ffffff'},
-    sinotechRed:{bg:'linear-gradient(135deg,#b8332c,#e46f3d)',text:'#ffffff'},
-    sakura:{bg:'linear-gradient(135deg,#315b82,#5c83a8)',text:'#ffffff'},
+    sinotechRed:{bg:'linear-gradient(135deg,#b8332c,#ba4b21)',text:'#ffffff'},
+    sakura:{bg:'linear-gradient(135deg,#315b82,#4f7599)',text:'#ffffff'},
     mistGray:{bg:'linear-gradient(135deg,#394d61,#5d7184)',text:'#ffffff'},
     navyGold:{bg:'linear-gradient(135deg,#132d50,#244d78)',text:'#ffffff'},
     lavenderCare:{bg:'linear-gradient(135deg,#594776,#725e91)',text:'#ffffff'},

@@ -33,7 +33,7 @@
   window.handleEditorPublishActionV183=function(){var state=($('formState')||{}).value||'draft';openPublishReviewV183(state==='open'?'close':'open')};
   function syncEditorPublishUiV183(){
     var action=$('editorStateActionV181'),state=($('formState')||{}).value||'draft',save=$('saveFormBtn');
-    if(action){action.onclick=handleEditorPublishActionV183;action.className='btn '+(state==='open'?'danger':'success');action.textContent=state==='open'?'停止收件':(state==='closed'?'重新發布':'發布問卷')}
+    if(action){action.hidden=editMode==='new'&&$('identityMode')?.value==='private';action.onclick=handleEditorPublishActionV183;action.className='btn '+(state==='open'?'danger':'success');action.textContent=state==='open'?'停止收件':(state==='closed'?'重新發布':'發布問卷')}
     if(save)save.textContent=editMode==='edit'?'儲存變更':'儲存問卷';
     var head=document.querySelector('.editorHeadActionsV181');if(head&&!head.querySelector('.publishCheckButtonV183'))head.insertAdjacentHTML('afterbegin','<button class="btn publishCheckButtonV183" type="button" onclick="openPublishReviewV183(\'check\')">檢查問卷</button>');
   }

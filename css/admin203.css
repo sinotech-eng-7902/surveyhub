@@ -1,0 +1,135 @@
+/* Shared admin presentation. Public themes are deliberately isolated. */
+#admin .adminMain{--ink203:#102f53;--edge203:#dbe5f0;--accent203:#235fbd}
+#admin .panel .card>.sectionHead{align-items:center;gap:16px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--edge203)}
+#admin .panel .sectionHead :is(h2,h3){color:var(--ink203);line-height:1.45;overflow-wrap:anywhere}
+#admin .panel .sectionHead p{color:#536d88;line-height:1.65;margin-top:5px}
+#admin .panel .dataTable:not(#list202 .dataTable) :is(th,td){vertical-align:middle;padding:13px 12px;overflow-wrap:anywhere}
+#admin .panel .dataTable:not(#list202 .dataTable) th{font-weight:600;color:#405975;background:#f3f7fb}
+#admin .panel .dataTable:not(#list202 .dataTable) :is(td,th):last-child{text-align:center}
+#admin .panel .dataTable:not(#list202 .dataTable) td:last-child .buttonRow{justify-content:center;gap:6px}
+#admin .panel .dataTable:not(#list202 .dataTable) .btn{padding:7px 12px;min-height:36px;font-size:14px;white-space:nowrap}
+#admin .panel .dataTable:not(#list202 .dataTable) tbody tr:hover>td{background:#f5f9ff}
+#admin .panel .dataTable:not(#list202 .dataTable) td small{display:inline-block;color:#506a87;margin-top:5px}
+#admin .panel .dataTable:not(#list202 .dataTable) tr[hidden],#admin [hidden].btn,#entries201 article[hidden],#notificationRecipientsV194 label[hidden]{display:none!important}
+#admin .paginationV192{font-size:14px;color:#536d88}
+#admin .paginationV192:not(:has(button:enabled)){display:none}
+#admin .listToolsV192,#admin .memberListTools{display:grid;grid-template-columns:minmax(160px,1fr) 180px 140px;align-items:end;gap:12px}
+#admin .memberListTools{grid-template-columns:minmax(160px,1fr) minmax(145px,200px) 146px auto;margin-bottom:18px}
+#admin #memberCountLabel{align-self:center;font-size:14px;color:#49627d;white-space:nowrap}
+#admin .memberListTools select,#admin .listToolsV192 select{width:100%;height:48px;min-width:0;margin:0}
+#admin .surveyTabHint{font-size:14px;line-height:1.6;color:#526986}
+#admin :is(.surveyTabs,.resultViewTabsV170,.editorTabsV181){gap:8px;flex-wrap:wrap}
+#admin .panel :is(.surveyTabs,.resultViewTabsV170,.editorTabsV181) button{min-height:42px;border-radius:10px;padding:9px 16px;font-size:15px}
+#admin .panel :is(.surveyTabs,.resultViewTabsV170,.editorTabsV181) button.active{background:#e9f2ff;color:#104eac;border:1px solid #bdd6ff;box-shadow:none}
+#admin .panel :is(.formBlock,.analysisCard,.questionEdit,.permissionForm){border-radius:14px;border-color:var(--edge203)}
+#admin .panel .analysisMetric{border:1px solid var(--edge203);border-radius:14px;background:#f7fafd}
+#admin .analysisMetric b{font-variant-numeric:tabular-nums;color:#133c64}
+#admin .analysisCardHeadV170{padding-bottom:14px;border-bottom:1px solid var(--edge203)}
+#admin .analysisCard .barTrack{height:9px;overflow:hidden;border-radius:10px;background:#e5edf6}
+#admin .analysisCard .barFill{border-radius:10px}
+#admin .panel .permissionForm{background:#f6f9fd;padding:16px;border:1px solid var(--edge203)}
+#admin .grant203{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
+#admin .grant203 select{width:auto;max-width:55%;margin:0}
+#admin .grant203 h3{margin:0;font-size:17px}
+#admin .find203{margin:12px 0 14px}
+#admin #entries201 article{padding:16px 18px;border:1px solid #dce5ef;background:#fff;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
+#admin #entries201 article small{color:#506985;line-height:1.7}
+#admin #entries201 strong{display:inline-block;color:#16559b;background:#edf5ff;padding:4px 9px;border-radius:7px;font-size:14px;margin:5px 0}
+#admin #entries201 summary{font-size:14px;color:#1f5ea7;cursor:pointer}
+#admin #entries201 .compare201{overflow-wrap:anywhere}
+.logResult203:empty,#recipientInfo203:empty{display:none}
+#notificationCenterMaskV194 .find203{position:relative;display:block;margin:15px 0 9px}
+#notificationCenterMaskV194 .find203 input{width:100%;height:44px;margin:0;background:white;border:1px solid #c9d8e9;border-radius:10px;padding:0 14px}
+#notificationCenterMaskV194 .find203 span{position:absolute;top:50%;transform:translateY(-50%);left:10px;padding:0 5px;background:white;color:#506782;font-size:14px;pointer-events:none;transition:top .15s}
+#notificationCenterMaskV194 .find203 input:is(:focus,:not(:placeholder-shown))+span{top:0;font-size:12px;color:#16559b}
+#notificationCenterMaskV194 .recipientChipsV192{max-height:215px;overflow:auto}
+#notificationCenterMaskV194 #recipientInfo203{display:block;margin:6px 0;font-size:13px;color:#526985}
+.previewTabs203{display:none}
+@media(min-width:961px){
+ #admin #formsPanel table td:first-child{width:23%;text-align:left}
+ #admin #formsPanel table td:last-child{width:245px}
+ #admin #membersPanel table td:last-child{width:200px}
+ #admin #formsPanel table td:nth-child(2){white-space:nowrap}
+}
+@media(max-width:960px){
+ #admin .memberListTools,#admin .listToolsV192{grid-template-columns:1fr 1fr;gap:10px}
+ #admin .memberListTools>.search200,#admin .listToolsV192>label:first-child,#admin #memberCountLabel{grid-column:1/-1}
+ #admin .memberListTools>.search200{width:100%}
+ #admin .panel .dataTable:not(#list202 .dataTable){border:0!important;overflow:visible!important;min-width:0;width:100%}
+ #admin .panel .dataTable:not(#list202 .dataTable) :is(table,tbody){display:block!important;width:100%!important;min-width:0!important}
+ #admin .panel .dataTable:not(#list202 .dataTable) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #admin .panel .dataTable:not(#list202 .dataTable) tbody tr:not([hidden]){display:grid!important;gap:0;margin-bottom:12px;border:1px solid #d6e3f1;border-radius:14px;overflow:hidden;grid-template-columns:minmax(0,1fr)}
+ #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]{display:grid!important;grid-template-columns:6em minmax(0,1fr);align-items:center;text-align:right!important;gap:0 8px;font-size:14px;line-height:1.5;width:auto!important;min-width:0!important;white-space:normal!important;padding:7px 13px;border:0;background:white}
+ #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]:before{content:attr(data-caption);text-align:left;color:#556d85;font-size:13px;grid-row:1;align-self:center}
+ #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]>*{grid-column:2;justify-self:end;max-width:100%;overflow-wrap:anywhere}
+ #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption] br{display:none}
+ #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]:first-child{background:#f3f7fc;color:#12365e;font-weight:600;border-bottom:1px solid #e1e9f3;padding-block:12px}
+ #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption="操作"]{display:block!important;border-top:1px solid #e9eff6;padding:11px}
+ #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption="操作"]:before{display:none}
+ #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption="操作"] .buttonRow{display:flex!important;flex-wrap:wrap;width:100%;justify-content:flex-end}
+ #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption="操作"] .btn{flex:1 1 44px;width:auto!important;padding:6px;min-height:40px}
+ #admin .panel .dataTable:not(#list202 .dataTable) .emptyCell{display:block;padding:18px!important}
+ #notificationCenterMaskV194{padding:10px!important;box-sizing:border-box}
+ #notificationCenterMaskV194 .notificationCenterV194{display:flex!important;flex-direction:column;width:100%!important;max-width:calc(100vw - 20px)!important;min-width:0!important;height:94dvh!important;max-height:94dvh!important;box-sizing:border-box;overflow:hidden!important}
+ #notificationCenterMaskV194 .notificationComposerV194{display:block!important;min-height:0;overflow:auto!important;padding:14px!important;flex:1}
+ #notificationCenterMaskV194 .notificationCenterV194 :is(.modalHeader,.modalActions){flex:none;position:static!important;padding:12px 15px!important}
+ #notificationCenterMaskV194 .modalHeader p{display:none}
+ #notificationCenterMaskV194 .modalHeader h2{margin:0}
+ #notificationCenterMaskV194 .modalActions{display:flex!important;flex-direction:row!important;gap:8px}
+ #notificationCenterMaskV194 .modalActions button{width:auto!important;flex:1;min-width:0}
+ #notificationCenterMaskV194 .previewTabs203{display:flex;flex:none;background:#edf3fa;margin:0 14px 4px;padding:4px;border-radius:11px}
+ .previewTabs203 button{flex:1;min-height:40px;border:0;font:inherit;border-radius:8px;background:transparent;color:#45607e}
+ .previewTabs203 button[aria-pressed=true]{background:white;color:#1453ad;font-weight:600;box-shadow:0 1px 4px #27416520}
+ #notificationCenterMaskV194 .notificationCenterV194:not([data-view=preview]) .notificationPreviewV194,#notificationCenterMaskV194 [data-view=preview] .notificationComposeV194{display:none!important}
+ #notificationCenterMaskV194 [data-view=preview] .notificationPreviewV194{display:block!important;position:static;width:100%;min-width:0}
+ #notificationCenterMaskV194 .notificationPreviewBodyV194{overflow:auto;min-width:0}
+}
+@media(max-width:680px){
+ #admin .adminHead .adminTools{display:grid!important;grid-template-columns:44px 44px minmax(0,1fr)!important;gap:8px!important;width:100%}
+ #admin .adminTools #activeFormSelect{grid-column:1/-1;min-width:0!important;width:100%!important}
+ #admin .adminHead .adminTools .toolBtn{grid-column:auto!important;width:100%!important;min-width:0!important;height:44px!important;margin:0!important}
+ #admin .panel>.card{padding:15px!important}
+ #admin .panel>.card>.sectionHead{padding-bottom:13px;margin-bottom:14px;gap:10px}
+ #admin .panel>.card>.sectionHead h2{font-size:18px;line-height:1.45}
+ #admin .panel>.card>.sectionHead p{font-size:14px}
+ #admin .panel :is(.surveyTabs,.resultViewTabsV170){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #admin .panel :is(.surveyTabs,.resultViewTabsV170,.editorTabsV181) button{min-width:0!important;font-size:14px;padding:7px 3px!important;white-space:normal;line-height:1.4}
+ #admin .panel .editorTabsV181{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ #admin #editorPanel .editorHeadActionsV181{display:flex!important;align-items:center;flex-wrap:wrap;gap:7px;width:100%}
+ #admin #editorPanel .editorHeadActionsV181 .btn{font-size:14px;padding:8px 10px!important;min-height:40px}
+ #admin .panel .paginationV192{flex-wrap:wrap;gap:8px}
+ #admin .panel .analysisSummary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #admin .analysisSummary .analysisMetric:last-child:nth-child(odd){grid-column:1/-1}
+ #admin #entries201 article{padding:12px}
+ #admin #entries201 .compare201{grid-template-columns:23% 1fr 1fr;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#admin *,#notificationCenterMaskV194 *{transition:none!important}}
+
+#admin .dataTable td[data-caption] small{margin:0}
+#admin #formsPanel .surveyTabs button{padding-inline:12px;justify-content:center;gap:6px}
+#admin #formsPanel .surveyTabs button span{flex:none}
+#admin .adminTools [aria-label]:focus-visible,#admin .btn:focus-visible,.previewTabs203 button:focus-visible{outline:3px solid #4a83d8;outline-offset:2px}
+@media(min-width:961px){#admin #formsPanel table th:first-child{text-align:left}}
+@media(max-width:680px){
+ #admin #formsPanel .surveyTabs button{padding-inline:4px!important;justify-content:center;font-size:13px}
+ #admin #formsPanel .surveyTabs button span{min-width:21px;padding-inline:4px}
+ #admin #formsPanel .surveyTabHint{display:none}
+ #admin .panel .card>.sectionHead{justify-content:flex-start;align-items:stretch}
+ #admin #formsPanel .sectionHead>.btn{width:100%}
+ #admin #formsPanel .listToolsV192 label{font-size:14px}
+ #admin #resultsPanel .resultViewTabsV170 button{width:100%;font-size:14px}
+ #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption]{line-height:1.55}
+ #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption] .statePill{white-space:nowrap}
+}
+
+@media(max-width:960px){
+ #notificationCenterMaskV194 .notificationCenterV194 .modalActions{margin:0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
+ #notificationCenterMaskV194 .notificationCenterV194{padding:0!important}
+ #admin .panel .dataTable td[data-caption]{height:auto!important;min-height:0!important}
+}
+@media(max-width:540px){
+ #notificationCenterMaskV194 .notificationPreviewBodyV194 .mailInfoRowV195{display:grid!important;grid-template-columns:40px 1fr;align-items:center}
+ #notificationCenterMaskV194 .mailInfoRowV195>td{width:auto!important;min-width:0;white-space:normal!important}
+ #notificationCenterMaskV194 .mailInfoRowV195>td:last-child{grid-column:1/-1;border-top:none!important;padding:0 10px 10px!important;text-align:left!important}
+ #notificationCenterMaskV194 .notificationPreviewBodyV194{max-height:none;padding:7px}
+}

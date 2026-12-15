@@ -54,8 +54,9 @@ window.SurveyExperience=(()=>{
       button.className='btn primary';button.textContent='填寫追蹤';
       button.onclick=()=>showPanel('progressPanel');box.append(button);
     }
+    Roster202.dashboard(f,progress,groups);
     if(f.deadline&&effectiveState(f)==='open'){
-      const minutes=Math.ceil((new Date(f.deadline)-Date.now())/60000);
+      const minutes=Math.ceil((formClock201(f.deadline)-Date.now())/60000);
       if(minutes>0)$('dashCurrentNote').textContent='距截止還有 '+(minutes>=1440?Math.floor(minutes/1440)+' 天 ':'')+Math.floor(minutes%1440/60)+' 小時 '+minutes%60+' 分鐘';
     }
   }
@@ -69,7 +70,7 @@ window.SurveyExperience=(()=>{
     if(!saved.exists||effectiveState(saved.data())!=='open'||activeFormId!==id){
       notify('已停止收件或問卷已切換，未儲存變更。','warn');return false;
     }
-    if(memberId&&!memberAllowedForFormV140(saved.data(),members.find(m=>m.id===memberId))){
+    if(memberId&&!memberAllowedForFormV140(saved.data(),Roster202.people(activeForm()).find(m=>m.id===memberId))){
       notify('填寫名單已變更，請重新整理。','warn');return false;
     }
     return writable();
