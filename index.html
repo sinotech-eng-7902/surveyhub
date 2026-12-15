@@ -16,8 +16,9 @@
   <div id="appBootScreen" class="appBootScreen" role="status" aria-live="polite">
     <img src="assets/company-logo.png" alt="環興科技股份有限公司">
     <span class="appBootSpinner" aria-hidden="true"></span>
-    <p>正在確認登入狀態…</p>
+    <p id="appBootText">正在確認登入狀態…</p>
   </div>
+  <script>if(/^#form\/[^/?#]+/.test(location.hash)){var t=document.getElementById('appBootText');if(t)t.textContent='正在載入問卷…';}</script>
   <div id="toast" class="toast"></div>
   <div id="front" class="frontShell">
     <main id="frontMain" class="frontMain"><div class="loading">正在載入問卷…</div></main>

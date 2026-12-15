@@ -2331,8 +2331,9 @@
     }
 
     .frontHeader img {
-        width: min(182px, 56vw) !important;
+        width: min(240px, calc(100% - 104px)) !important;
         min-width: 0;
+        height: auto;
     }
 
     .frontHeader .frontActions {
@@ -2417,14 +2418,34 @@
     }
 
     .frontHeroMetaV190 {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
         margin-top: 12px !important;
-        gap: 7px !important;
+        gap: 8px !important;
     }
 
-    .frontHeroMetaV190 .deadlineBadge,
+    .frontHeroMetaV190 .deadlineBadge {
+        justify-self: start !important;
+        width: auto !important;
+        max-width: 100%;
+        min-height: 34px !important;
+        padding: 5px 13px !important;
+        font-size: 13px !important;
+        font-weight: 700;
+        border-radius: 999px !important;
+        white-space: normal;
+        line-height: 1.4;
+    }
+
+    body[data-front-theme] .frontMain>.formHero:is(.heroStyleCompactV188, .heroStyleSideV188) .deadlineBadge {
+        background: color-mix(in srgb, var(--front-accent, #245f9e) 8%, #fff);
+        border-color: color-mix(in srgb, var(--front-accent, #245f9e) 22%, #d8e2ef);
+    }
+
     .frontHeroMetaV190 .frontReferenceFilesV156 button {
         min-height: 36px !important;
-        padding: 6px 11px !important;
+        padding: 6px 12px !important;
         font-size: 13px !important;
         border-radius: 10px !important;
     }
