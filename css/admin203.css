@@ -1,316 +1,1290 @@
 /* Shared admin presentation. Public themes are deliberately isolated. */
-#admin .adminMain{--ink203:#102f53;--edge203:#dbe5f0;--accent203:#235fbd}
-#admin .panel .card>.sectionHead{align-items:center;gap:16px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--edge203)}
-#admin .panel .sectionHead :is(h2,h3){color:var(--ink203);line-height:1.45;overflow-wrap:anywhere}
-#admin .panel .sectionHead p{color:#536d88;line-height:1.65;margin-top:5px}
-#admin .panel .dataTable:not(#list202 .dataTable) :is(th,td){vertical-align:middle;padding:13px 12px;overflow-wrap:anywhere}
-#admin .panel .dataTable:not(#list202 .dataTable) th{font-weight:600;color:#405975;background:#f3f7fb}
-#admin .panel .dataTable:not(#list202 .dataTable) :is(td,th):last-child{text-align:center}
-#admin .panel .dataTable:not(#list202 .dataTable) td:last-child .buttonRow{justify-content:center;gap:6px}
-#admin .panel .dataTable:not(#list202 .dataTable) .btn{padding:7px 12px;min-height:36px;font-size:14px;white-space:nowrap}
-#admin .panel .dataTable:not(#list202 .dataTable) tbody tr:hover>td{background:#f5f9ff}
-#admin .panel .dataTable:not(#list202 .dataTable) td small{display:inline-block;color:#506a87;margin-top:5px}
-#admin .panel .dataTable:not(#list202 .dataTable) tr[hidden],#admin [hidden].btn,#entries201 article[hidden],#notificationRecipientsV194 label[hidden]{display:none!important}
-#admin .paginationV192{font-size:14px;color:#536d88}
-#admin .paginationV192:not(:has(button:enabled)){display:none}
-#admin .listToolsV192,#admin .memberListTools{display:grid;grid-template-columns:minmax(160px,1fr) 180px 140px;align-items:end;gap:12px}
-#admin .memberListTools{grid-template-columns:minmax(160px,1fr) minmax(145px,200px) 146px auto;margin-bottom:18px}
-#admin #memberCountLabel{align-self:center;font-size:14px;color:#49627d;white-space:nowrap}
-#admin .memberListTools select,#admin .listToolsV192 select{width:100%;height:48px;min-width:0;margin:0}
-#admin .surveyTabHint{font-size:14px;line-height:1.6;color:#526986}
-#admin :is(.surveyTabs,.resultViewTabsV170,.editorTabsV181){gap:8px;flex-wrap:wrap}
-#admin .panel :is(.surveyTabs,.resultViewTabsV170,.editorTabsV181) button{min-height:42px;border-radius:10px;padding:9px 16px;font-size:15px}
-#admin .panel :is(.surveyTabs,.resultViewTabsV170,.editorTabsV181) button.active{background:#e9f2ff;color:#104eac;border:1px solid #bdd6ff;box-shadow:none}
-#admin .panel :is(.formBlock,.analysisCard,.questionEdit,.permissionForm){border-radius:14px;border-color:var(--edge203)}
-#admin .panel .analysisMetric{border:1px solid var(--edge203);border-radius:14px;background:#f7fafd}
-#admin .analysisMetric b{font-variant-numeric:tabular-nums;color:#133c64}
-#admin .analysisCardHeadV170{padding-bottom:14px;border-bottom:1px solid var(--edge203)}
-#admin .analysisCard .barTrack{height:9px;overflow:hidden;border-radius:10px;background:#e5edf6}
-#admin .analysisCard .barFill{border-radius:10px}
-#admin .panel .permissionForm{background:#f6f9fd;padding:16px;border:1px solid var(--edge203)}
-#admin .grant203{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
-#admin .grant203 select{width:auto;max-width:55%;margin:0}
-#admin .grant203 h3{margin:0;font-size:17px}
-#admin .find203{margin:12px 0 14px}
-#admin #entries201 article{padding:16px 18px;border:1px solid #dce5ef;background:#fff;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
-#admin #entries201 article small{color:#506985;line-height:1.7}
-#admin #entries201 strong{display:inline-block;color:#16559b;background:#edf5ff;padding:4px 9px;border-radius:7px;font-size:14px;margin:5px 0}
-#admin #entries201 summary{font-size:14px;color:#1f5ea7;cursor:pointer}
-#admin #entries201 .compare201{overflow-wrap:anywhere}
-.logResult203:empty,#recipientInfo203:empty{display:none}
-#notificationCenterMaskV194 .find203{position:relative;display:block;margin:15px 0 9px}
-#notificationCenterMaskV194 .find203 input{width:100%;height:44px;margin:0;background:white;border:1px solid #c9d8e9;border-radius:10px;padding:0 14px}
-#notificationCenterMaskV194 .find203 span{position:absolute;top:50%;transform:translateY(-50%);left:10px;padding:0 5px;background:white;color:#506782;font-size:14px;pointer-events:none;transition:top .15s}
-#notificationCenterMaskV194 .find203 input:is(:focus,:not(:placeholder-shown))+span{top:0;font-size:12px;color:#16559b}
-#notificationCenterMaskV194 .recipientChipsV192{max-height:215px;overflow:auto}
-#notificationCenterMaskV194 #recipientInfo203{display:block;margin:6px 0;font-size:13px;color:#526985}
-.previewTabs203{display:none}
-@media(min-width:961px){
- #admin #formsPanel table td:first-child{width:23%;text-align:left}
- #admin #formsPanel table td:last-child{width:245px}
- #admin #membersPanel table td:last-child{width:200px}
- #admin #formsPanel table td:nth-child(2){white-space:nowrap}
-}
-@media(max-width:960px){
- #admin .memberListTools,#admin .listToolsV192{grid-template-columns:1fr 1fr;gap:10px}
- #admin .memberListTools>.search200,#admin .listToolsV192>label:first-child,#admin #memberCountLabel{grid-column:1/-1}
- #admin .memberListTools>.search200{width:100%}
- #admin .panel .dataTable:not(#list202 .dataTable){border:0!important;overflow:visible!important;min-width:0;width:100%}
- #admin .panel .dataTable:not(#list202 .dataTable) :is(table,tbody){display:block!important;width:100%!important;min-width:0!important}
- #admin .panel .dataTable:not(#list202 .dataTable) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- #admin .panel .dataTable:not(#list202 .dataTable) tbody tr:not([hidden]){display:grid!important;gap:0;margin-bottom:12px;border:1px solid #d6e3f1;border-radius:14px;overflow:hidden;grid-template-columns:minmax(0,1fr)}
- #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]{display:grid!important;grid-template-columns:6em minmax(0,1fr);align-items:center;text-align:right!important;gap:0 8px;font-size:14px;line-height:1.5;width:auto!important;min-width:0!important;white-space:normal!important;padding:7px 13px;border:0;background:white}
- #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]:before{content:attr(data-caption);text-align:left;color:#556d85;font-size:13px;grid-row:1;align-self:center}
- #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]>*{grid-column:2;justify-self:end;max-width:100%;overflow-wrap:anywhere}
- #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption] br{display:none}
- #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]:first-child{background:#f3f7fc;color:#12365e;font-weight:600;border-bottom:1px solid #e1e9f3;padding-block:12px}
- #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption="操作"]{display:block!important;border-top:1px solid #e9eff6;padding:11px}
- #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption="操作"]:before{display:none}
- #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption="操作"] .buttonRow{display:flex!important;flex-wrap:wrap;width:100%;justify-content:flex-end}
- #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption="操作"] .btn{flex:1 1 44px;width:auto!important;padding:6px;min-height:40px}
- #admin .panel .dataTable:not(#list202 .dataTable) .emptyCell{display:block;padding:18px!important}
- #notificationCenterMaskV194{padding:10px!important;box-sizing:border-box}
- #notificationCenterMaskV194 .notificationCenterV194{display:flex!important;flex-direction:column;width:100%!important;max-width:calc(100vw - 20px)!important;min-width:0!important;height:94dvh!important;max-height:94dvh!important;box-sizing:border-box;overflow:hidden!important}
- #notificationCenterMaskV194 .notificationComposerV194{display:block!important;min-height:0;overflow:auto!important;padding:14px!important;flex:1}
- #notificationCenterMaskV194 .notificationCenterV194 :is(.modalHeader,.modalActions){flex:none;position:static!important;padding:12px 15px!important}
- #notificationCenterMaskV194 .modalHeader p{display:none}
- #notificationCenterMaskV194 .modalHeader h2{margin:0}
- #notificationCenterMaskV194 .modalActions{display:flex!important;flex-direction:row!important;gap:8px}
- #notificationCenterMaskV194 .modalActions button{width:auto!important;flex:1;min-width:0}
- #notificationCenterMaskV194 .previewTabs203{display:flex;flex:none;background:#edf3fa;margin:0 14px 4px;padding:4px;border-radius:11px}
- .previewTabs203 button{flex:1;min-height:40px;border:0;font:inherit;border-radius:8px;background:transparent;color:#45607e}
- .previewTabs203 button[aria-pressed=true]{background:white;color:#1453ad;font-weight:600;box-shadow:0 1px 4px #27416520}
- #notificationCenterMaskV194 .notificationCenterV194:not([data-view=preview]) .notificationPreviewV194,#notificationCenterMaskV194 [data-view=preview] .notificationComposeV194{display:none!important}
- #notificationCenterMaskV194 [data-view=preview] .notificationPreviewV194{display:block!important;position:static;width:100%;min-width:0}
- #notificationCenterMaskV194 .notificationPreviewBodyV194{overflow:auto;min-width:0}
-}
-@media(max-width:680px){
- #admin .adminHead .adminTools{display:grid!important;grid-template-columns:44px 44px minmax(0,1fr)!important;gap:8px!important;width:100%}
- #admin .adminTools #activeFormSelect{grid-column:1/-1;min-width:0!important;width:100%!important}
- #admin .adminHead .adminTools .toolBtn{grid-column:auto!important;width:100%!important;min-width:0!important;height:44px!important;margin:0!important}
- #admin .panel>.card{padding:15px!important}
- #admin .panel>.card>.sectionHead{padding-bottom:13px;margin-bottom:14px;gap:10px}
- #admin .panel>.card>.sectionHead h2{font-size:18px;line-height:1.45}
- #admin .panel>.card>.sectionHead p{font-size:14px}
- #admin .panel :is(.surveyTabs,.resultViewTabsV170){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- #admin .panel :is(.surveyTabs,.resultViewTabsV170,.editorTabsV181) button{min-width:0!important;font-size:14px;padding:7px 3px!important;white-space:normal;line-height:1.4}
- #admin .panel .editorTabsV181{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
- #admin #editorPanel .editorHeadActionsV181{display:flex!important;align-items:center;flex-wrap:wrap;gap:7px;width:100%}
- #admin #editorPanel .editorHeadActionsV181 .btn{font-size:14px;padding:8px 10px!important;min-height:40px}
- #admin .panel .paginationV192{flex-wrap:wrap;gap:8px}
- #admin .panel .analysisSummary{grid-template-columns:repeat(2,minmax(0,1fr))}
- #admin .analysisSummary .analysisMetric:last-child:nth-child(odd){grid-column:1/-1}
- #admin #entries201 article{padding:12px}
- #admin #entries201 .compare201{grid-template-columns:23% 1fr 1fr;font-size:13px}
-}
-@media(prefers-reduced-motion:reduce){#admin *,#notificationCenterMaskV194 *{transition:none!important}}
-
-#admin .dataTable td[data-caption] small{margin:0}
-#admin #formsPanel .surveyTabs button{padding-inline:12px;justify-content:center;gap:6px}
-#admin #formsPanel .surveyTabs button span{flex:none}
-#admin .adminTools [aria-label]:focus-visible,#admin .btn:focus-visible,.previewTabs203 button:focus-visible{outline:3px solid #4a83d8;outline-offset:2px}
-@media(min-width:961px){#admin #formsPanel table th:first-child{text-align:left}}
-@media(max-width:680px){
- #admin #formsPanel .surveyTabs button{padding-inline:4px!important;justify-content:center;font-size:13px}
- #admin #formsPanel .surveyTabs button span{min-width:21px;padding-inline:4px}
- #admin #formsPanel .surveyTabHint{display:none}
- #admin .panel .card>.sectionHead{justify-content:flex-start;align-items:stretch}
- #admin #formsPanel .sectionHead>.btn{width:100%}
- #admin #formsPanel .listToolsV192 label{font-size:14px}
- #admin #resultsPanel .resultViewTabsV170 button{width:100%;font-size:14px}
- #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption]{line-height:1.55}
- #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption] .statePill{white-space:nowrap}
+#admin .adminMain {
+    --ink203: #102f53;
+    --edge203: #dbe5f0;
+    --accent203: #235fbd
 }
 
-@media(max-width:960px){
- #notificationCenterMaskV194 .notificationCenterV194 .modalActions{margin:0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
- #notificationCenterMaskV194 .notificationCenterV194{padding:0!important}
- #admin .panel .dataTable td[data-caption]{height:auto!important;min-height:0!important}
+#admin .panel .card>.sectionHead {
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--edge203)
 }
-@media(max-width:540px){
- #notificationCenterMaskV194 .notificationPreviewBodyV194 .mailInfoRowV195{display:grid!important;grid-template-columns:40px 1fr;align-items:center}
- #notificationCenterMaskV194 .mailInfoRowV195>td{width:auto!important;min-width:0;white-space:normal!important}
- #notificationCenterMaskV194 .mailInfoRowV195>td:last-child{grid-column:1/-1;border-top:none!important;padding:0 10px 10px!important;text-align:left!important}
- #notificationCenterMaskV194 .notificationPreviewBodyV194{max-height:none;padding:7px}
+
+#admin .panel .sectionHead :is(h2, h3) {
+    color: var(--ink203);
+    line-height: 1.45;
+    overflow-wrap: anywhere
+}
+
+#admin .panel .sectionHead p {
+    color: #536d88;
+    line-height: 1.65;
+    margin-top: 5px
+}
+
+#admin .panel .dataTable:not(#list202 .dataTable) :is(th, td) {
+    vertical-align: middle;
+    padding: 13px 12px;
+    overflow-wrap: anywhere
+}
+
+#admin .panel .dataTable:not(#list202 .dataTable) th {
+    font-weight: 600;
+    color: #405975;
+    background: #f3f7fb
+}
+
+#admin .panel .dataTable:not(#list202 .dataTable) :is(td, th):last-child {
+    text-align: center
+}
+
+#admin .panel .dataTable:not(#list202 .dataTable) td:last-child .buttonRow {
+    justify-content: center;
+    gap: 6px
+}
+
+#admin .panel .dataTable:not(#list202 .dataTable) .btn {
+    padding: 7px 12px;
+    min-height: 36px;
+    font-size: 14px;
+    white-space: nowrap
+}
+
+#admin .panel .dataTable:not(#list202 .dataTable) tbody tr:hover>td {
+    background: #f5f9ff
+}
+
+#admin .panel .dataTable:not(#list202 .dataTable) td small {
+    display: inline-block;
+    color: #506a87;
+    margin-top: 5px
+}
+
+#admin .panel .dataTable:not(#list202 .dataTable) tr[hidden],
+#admin [hidden].btn,
+#entries201 article[hidden],
+#notificationRecipientsV194 label[hidden] {
+    display: none !important
+}
+
+#admin .paginationV192 {
+    font-size: 14px;
+    color: #536d88
+}
+
+#admin .paginationV192:not(:has(button:enabled)) {
+    display: none
+}
+
+#admin .listToolsV192,
+#admin .memberListTools {
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) 180px 140px;
+    align-items: end;
+    gap: 12px
+}
+
+#admin .memberListTools {
+    grid-template-columns: minmax(160px, 1fr) minmax(145px, 200px) 146px auto;
+    margin-bottom: 18px
+}
+
+#admin #memberCountLabel {
+    align-self: center;
+    font-size: 14px;
+    color: #49627d;
+    white-space: nowrap
+}
+
+#admin .memberListTools select,
+#admin .listToolsV192 select {
+    width: 100%;
+    height: 48px;
+    min-width: 0;
+    margin: 0
+}
+
+#admin .surveyTabHint {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #526986
+}
+
+#admin :is(.surveyTabs, .resultViewTabsV170, .editorTabsV181) {
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+#admin .panel :is(.surveyTabs, .resultViewTabsV170, .editorTabsV181) button {
+    min-height: 42px;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 15px
+}
+
+#admin .panel :is(.surveyTabs, .resultViewTabsV170, .editorTabsV181) button.active {
+    background: #e9f2ff;
+    color: #104eac;
+    border: 1px solid #bdd6ff;
+    box-shadow: none
+}
+
+#admin .panel :is(.formBlock, .analysisCard, .questionEdit, .permissionForm) {
+    border-radius: 14px;
+    border-color: var(--edge203)
+}
+
+#admin .panel .analysisMetric {
+    border: 1px solid var(--edge203);
+    border-radius: 14px;
+    background: #f7fafd
+}
+
+#admin .analysisMetric b {
+    font-variant-numeric: tabular-nums;
+    color: #133c64
+}
+
+#admin .analysisCardHeadV170 {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--edge203)
+}
+
+#admin .analysisCard .barTrack {
+    height: 9px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e5edf6
+}
+
+#admin .analysisCard .barFill {
+    border-radius: 10px
+}
+
+#admin .panel .permissionForm {
+    background: #f6f9fd;
+    padding: 16px;
+    border: 1px solid var(--edge203)
+}
+
+#admin .grant203 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px 0 12px
+}
+
+#admin .grant203 select {
+    width: auto;
+    max-width: 55%;
+    margin: 0
+}
+
+#admin .grant203 h3 {
+    margin: 0;
+    font-size: 17px
+}
+
+#admin .find203 {
+    margin: 12px 0 14px
+}
+
+#admin #entries201 article {
+    padding: 16px 18px;
+    border: 1px solid #dce5ef;
+    background: #fff;
+    border-radius: 12px;
+    margin: 10px 0;
+    overflow-wrap: anywhere
+}
+
+#admin #entries201 article small {
+    color: #506985;
+    line-height: 1.7
+}
+
+#admin #entries201 strong {
+    display: inline-block;
+    color: #16559b;
+    background: #edf5ff;
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 14px;
+    margin: 5px 0
+}
+
+#admin #entries201 summary {
+    font-size: 14px;
+    color: #1f5ea7;
+    cursor: pointer
+}
+
+#admin #entries201 .compare201 {
+    overflow-wrap: anywhere
+}
+
+.logResult203:empty,
+#recipientInfo203:empty {
+    display: none
+}
+
+#notificationCenterMaskV194 .find203 {
+    position: relative;
+    display: block;
+    margin: 15px 0 9px
+}
+
+#notificationCenterMaskV194 .find203 input {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23567898' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") no-repeat 12px center/17px;
+    border: 1px solid #c9d8e9;
+    border-radius: 10px;
+    padding: 0 14px 0 36px
+}
+
+#notificationCenterMaskV194 .find203 span {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 32px;
+    padding: 0 5px;
+    background: white;
+    color: #506782;
+    font-size: 14px;
+    pointer-events: none;
+    transition: top .15s, font-size .15s
+}
+
+#notificationCenterMaskV194 .find203 input:is(:focus, :not(:placeholder-shown))+span {
+    top: 0;
+    font-size: 12px;
+    color: #16559b
+}
+
+#notificationCenterMaskV194 .recipientPanelV192>label:not([hidden]) {
+    display: grid;
+    gap: 7px;
+    max-width: 320px;
+    margin: 0 0 12px;
+    font-weight: 700;
+    color: #173b67
+}
+
+#notificationCenterMaskV194 #group200 {
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 0 42px 0 14px;
+    border: 1px solid #c8d7e6;
+    border-radius: 12px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%233c5f7f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center;
+    color: #173b67;
+    font-weight: 700;
+    appearance: none;
+    cursor: pointer;
+    box-shadow: 0 2px 7px rgba(24, 56, 88, .04);
+    transition: border-color .16s, box-shadow .16s, background-color .16s
+}
+
+#notificationCenterMaskV194 #group200:hover {
+    border-color: #8eabc6;
+    background-color: #fbfdff
+}
+
+#notificationCenterMaskV194 #group200:focus {
+    outline: 0;
+    border-color: #2f78ba;
+    box-shadow: 0 0 0 3px rgba(47, 120, 186, .14)
+}
+
+#notificationCenterMaskV194 .recipientChipsV192 {
+    max-height: 215px;
+    overflow: auto
+}
+
+#notificationCenterMaskV194 #recipientInfo203 {
+    display: block;
+    margin: 6px 0;
+    font-size: 13px;
+    color: #526985
+}
+
+.previewTabs203 {
+    display: none
+}
+
+@media(min-width:961px) {
+    #admin #formsPanel table td:first-child {
+        width: 23%;
+        text-align: left
+    }
+
+    #admin #formsPanel table td:last-child {
+        width: 245px
+    }
+
+    #admin #membersPanel table td:last-child {
+        width: 200px
+    }
+
+    #admin #formsPanel table td:nth-child(2) {
+        white-space: nowrap
+    }
+}
+
+@media(max-width:960px) {
+
+    #admin .memberListTools,
+    #admin .listToolsV192 {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px
+    }
+
+    #admin .memberListTools>.search200,
+    #admin .listToolsV192>label:first-child,
+    #admin #memberCountLabel {
+        grid-column: 1/-1
+    }
+
+    #admin .memberListTools>.search200 {
+        width: 100%
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) {
+        border: 0 !important;
+        overflow: visible !important;
+        min-width: 0;
+        width: 100%
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) :is(table, tbody) {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) tbody tr:not([hidden]) {
+        display: grid !important;
+        gap: 0;
+        margin-bottom: 12px;
+        border: 1px solid #d6e3f1;
+        border-radius: 14px;
+        overflow: hidden;
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption] {
+        display: grid !important;
+        grid-template-columns: 6em minmax(0, 1fr);
+        align-items: center;
+        text-align: right !important;
+        gap: 0 8px;
+        font-size: 14px;
+        line-height: 1.5;
+        width: auto !important;
+        min-width: 0 !important;
+        white-space: normal !important;
+        padding: 7px 13px;
+        border: 0;
+        background: white
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]:before {
+        content: attr(data-caption);
+        text-align: left;
+        color: #556d85;
+        font-size: 13px;
+        grid-row: 1;
+        align-self: center
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]>* {
+        grid-column: 2;
+        justify-self: end;
+        max-width: 100%;
+        overflow-wrap: anywhere
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption] br {
+        display: none
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]:first-child {
+        background: #f3f7fc;
+        color: #12365e;
+        font-weight: 600;
+        border-bottom: 1px solid #e1e9f3;
+        padding-block: 12px
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption="操作"] {
+        display: block !important;
+        border-top: 1px solid #e9eff6;
+        padding: 11px
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption="操作"]:before {
+        display: none
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption="操作"] .buttonRow {
+        display: flex !important;
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: flex-end
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption="操作"] .btn {
+        flex: 1 1 44px;
+        width: auto !important;
+        padding: 6px;
+        min-height: 40px
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) .emptyCell {
+        display: block;
+        padding: 18px !important
+    }
+
+    #notificationCenterMaskV194 {
+        padding: 10px !important;
+        box-sizing: border-box
+    }
+
+    #notificationCenterMaskV194 .notificationCenterV194 {
+        display: flex !important;
+        flex-direction: column;
+        width: 100% !important;
+        max-width: calc(100vw - 20px) !important;
+        min-width: 0 !important;
+        height: 94dvh !important;
+        max-height: 94dvh !important;
+        box-sizing: border-box;
+        overflow: hidden !important
+    }
+
+    #notificationCenterMaskV194 .notificationComposerV194 {
+        display: block !important;
+        min-height: 0;
+        overflow: auto !important;
+        padding: 14px !important;
+        flex: 1
+    }
+
+    #notificationCenterMaskV194 .notificationCenterV194 :is(.modalHeader, .modalActions) {
+        flex: none;
+        position: static !important;
+        padding: 12px 15px !important
+    }
+
+    #notificationCenterMaskV194 .modalHeader p {
+        display: none
+    }
+
+    #notificationCenterMaskV194 .modalHeader h2 {
+        margin: 0
+    }
+
+    #notificationCenterMaskV194 .modalActions {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px
+    }
+
+    #notificationCenterMaskV194 .modalActions button {
+        width: auto !important;
+        flex: 1;
+        min-width: 0
+    }
+
+    #notificationCenterMaskV194 .previewTabs203 {
+        display: flex;
+        flex: none;
+        background: #edf3fa;
+        margin: 0 14px 4px;
+        padding: 4px;
+        border-radius: 11px
+    }
+
+    .previewTabs203 button {
+        flex: 1;
+        min-height: 40px;
+        border: 0;
+        font: inherit;
+        border-radius: 8px;
+        background: transparent;
+        color: #45607e
+    }
+
+    .previewTabs203 button[aria-pressed=true] {
+        background: white;
+        color: #1453ad;
+        font-weight: 600;
+        box-shadow: 0 1px 4px #27416520
+    }
+
+    #notificationCenterMaskV194 .notificationCenterV194:not([data-view=preview]) .notificationPreviewV194,
+    #notificationCenterMaskV194 [data-view=preview] .notificationComposeV194 {
+        display: none !important
+    }
+
+    #notificationCenterMaskV194 [data-view=preview] .notificationPreviewV194 {
+        display: block !important;
+        position: static;
+        width: 100%;
+        min-width: 0
+    }
+
+    #notificationCenterMaskV194 .notificationPreviewBodyV194 {
+        overflow: auto;
+        min-width: 0
+    }
+}
+
+@media(max-width:680px) {
+    #admin .adminHead .adminTools {
+        display: grid !important;
+        grid-template-columns: 44px 44px minmax(0, 1fr) !important;
+        gap: 8px !important;
+        width: 100%
+    }
+
+    #admin .adminTools #activeFormSelect {
+        grid-column: 1/-1;
+        min-width: 0 !important;
+        width: 100% !important
+    }
+
+    #admin .adminHead .adminTools .toolBtn {
+        grid-column: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 44px !important;
+        margin: 0 !important
+    }
+
+    #admin .panel>.card {
+        padding: 15px !important
+    }
+
+    #admin .panel>.card>.sectionHead {
+        padding-bottom: 13px;
+        margin-bottom: 14px;
+        gap: 10px
+    }
+
+    #admin .panel>.card>.sectionHead h2 {
+        font-size: 18px;
+        line-height: 1.45
+    }
+
+    #admin .panel>.card>.sectionHead p {
+        font-size: 14px
+    }
+
+    #admin .panel :is(.surveyTabs, .resultViewTabsV170) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px
+    }
+
+    #admin .panel :is(.surveyTabs, .resultViewTabsV170, .editorTabsV181) button {
+        min-width: 0 !important;
+        font-size: 14px;
+        padding: 7px 3px !important;
+        white-space: normal;
+        line-height: 1.4
+    }
+
+    #admin .panel .editorTabsV181 {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3px
+    }
+
+    #admin #editorPanel .editorHeadActionsV181 {
+        display: flex !important;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        width: 100%
+    }
+
+    #admin #editorPanel .editorHeadActionsV181 .btn {
+        font-size: 14px;
+        padding: 8px 10px !important;
+        min-height: 40px
+    }
+
+    #admin .panel .paginationV192 {
+        flex-wrap: wrap;
+        gap: 8px
+    }
+
+    #admin .panel .analysisSummary {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    #admin .analysisSummary .analysisMetric:last-child:nth-child(odd) {
+        grid-column: 1/-1
+    }
+
+    #admin #entries201 article {
+        padding: 12px
+    }
+
+    #admin #entries201 .compare201 {
+        grid-template-columns: 23% 1fr 1fr;
+        font-size: 13px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    #admin *,
+    #notificationCenterMaskV194 * {
+        transition: none !important
+    }
+}
+
+#admin .dataTable td[data-caption] small {
+    margin: 0
+}
+
+#admin #formsPanel .surveyTabs button {
+    padding-inline: 12px;
+    justify-content: center;
+    gap: 6px
+}
+
+#admin #formsPanel .surveyTabs button span {
+    flex: none
+}
+
+#admin .adminTools [aria-label]:focus-visible,
+#admin .btn:focus-visible,
+.previewTabs203 button:focus-visible {
+    outline: 3px solid #4a83d8;
+    outline-offset: 2px
+}
+
+@media(min-width:961px) {
+    #admin #formsPanel table th:first-child {
+        text-align: left
+    }
+}
+
+@media(max-width:680px) {
+    #admin #formsPanel .surveyTabs button {
+        padding-inline: 4px !important;
+        justify-content: center;
+        font-size: 13px
+    }
+
+    #admin #formsPanel .surveyTabs button span {
+        min-width: 21px;
+        padding-inline: 4px
+    }
+
+    #admin #formsPanel .surveyTabHint {
+        display: none
+    }
+
+    #admin .panel .card>.sectionHead {
+        justify-content: flex-start;
+        align-items: stretch
+    }
+
+    #admin #formsPanel .sectionHead>.btn {
+        width: 100%
+    }
+
+    #admin #formsPanel .listToolsV192 label {
+        font-size: 14px
+    }
+
+    #admin #resultsPanel .resultViewTabsV170 button {
+        width: 100%;
+        font-size: 14px
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption] {
+        line-height: 1.55
+    }
+
+    #admin .panel .dataTable:not(#list202 .dataTable) td[data-caption] .statePill {
+        white-space: nowrap
+    }
+}
+
+@media(max-width:960px) {
+    #notificationCenterMaskV194 .notificationCenterV194 .modalActions {
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important
+    }
+
+    #notificationCenterMaskV194 .notificationCenterV194 {
+        padding: 0 !important
+    }
+
+    #admin .panel .dataTable td[data-caption] {
+        height: auto !important;
+        min-height: 0 !important
+    }
+}
+
+@media(max-width:540px) {
+    #notificationCenterMaskV194 .notificationPreviewBodyV194 .mailInfoRowV195 {
+        display: grid !important;
+        grid-template-columns: 40px 1fr;
+        align-items: center
+    }
+
+    #notificationCenterMaskV194 .mailInfoRowV195>td {
+        width: auto !important;
+        min-width: 0;
+        white-space: normal !important
+    }
+
+    #notificationCenterMaskV194 .mailInfoRowV195>td:last-child {
+        grid-column: 1/-1;
+        border-top: none !important;
+        padding: 0 10px 10px !important;
+        text-align: left !important
+    }
+
+    #notificationCenterMaskV194 .notificationPreviewBodyV194 {
+        max-height: none;
+        padding: 7px
+    }
 }
 
 /* v2.04 */
-#admin .formMemberToolsV140{grid-template-columns:minmax(135px,195px) minmax(175px,1fr) repeat(4,max-content);gap:10px}
-#admin .formMemberToolsV140 .btn,#admin #review201 .btn{width:auto;min-width:0;min-height:44px;padding:10px 14px;white-space:nowrap}
-#admin .formMemberToolsV140 .btn{height:46px;font-size:14px}
-#admin .formMemberToolsV140 label{min-width:0}
-#admin .logHead204,#admin .logHead204>div:last-child,#admin .logFoot204{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#admin .logHead204 p,#admin .logFoot204{color:#536985;font-size:14px;margin:8px 0 0}
-#admin .logTools204{display:grid;grid-template-columns:180px minmax(0,1fr) 190px;gap:12px;align-items:center;margin:22px 0 16px}
-#admin .logTools204 :is(select,input,.find203){width:100%;height:46px;min-width:0;margin:0}
-#admin .logTools204 input[type=date]{padding:0 12px}
-#admin #entries201{border:1px solid #dce5ef;border-radius:12px;overflow:hidden}
-#admin #entries201 .logs204{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;margin:0}
-#admin .logs204 :is(td,th){padding:14px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;line-height:1.55;border-bottom:1px solid #e1e9f2}
-#admin .logs204 th{color:#405775;background:#f3f7fb;font-size:14px}
-#admin .logs204 tr:last-child td{border-bottom:0}
-#admin .logs204 th:nth-child(1){width:19%}
-#admin .logs204 th:nth-child(4){width:14%}
-#admin .logs204 th:nth-child(5){width:32%}
-#admin .logs204 small{display:block;margin-top:3px}
-#admin #entries201 .logs204 strong{margin:0;padding:2px 9px}
-#admin #entries201 .leave204{background:#eef1f6;color:#475569}
-#admin #entries201 summary{margin:0 0 6px}
-#admin .logFoot204{margin-top:16px}
-
-@media(max-width:1160px){
- #admin .formMemberToolsV140{grid-template-columns:repeat(4,minmax(0,1fr))}
- #admin .formMemberToolsV140 label{grid-column:span 2}
-}
-@media(max-width:800px){
- #admin .logTools204,#admin .formMemberToolsV140{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- #admin .logTools204 .find203{grid-row:2;grid-column:1/-1}
- #admin .logTools204 input[type=date]{font-size:14px;padding:0 3px}
- #admin .logHead204>div:last-child{width:100%;justify-content:start;gap:6px}
- #admin #review201 .btn,#admin .formMemberToolsV140 .btn{padding:8px 5px;font-size:13px;flex:auto}
- #admin #entries201 .logs204,#admin .logs204 tbody{display:block}
- #admin .logs204 thead{display:none}
- #admin .logs204 tr{display:block;padding:10px 12px;border-bottom:1px solid #dae5ef}
- #admin .logs204 td{display:grid;grid-template-columns:78px minmax(0,1fr);padding:5px 0;border:none;font-size:14px}
- #admin .logs204 td:before{content:attr(data-caption);color:#526884}
- #admin .logs204 td>*{grid-column:2;justify-self:start}
- #admin .logs204 td details{grid-column:1/-1;margin-top:5px;width:100%}
- #admin .logs204 .compare201>*{padding:6px}
+#admin .formMemberToolsV140 {
+    grid-template-columns: minmax(135px, 195px) minmax(175px, 1fr) repeat(4, max-content);
+    gap: 10px
 }
 
-#admin .logHead204 h2{margin:0}
-#admin #entries201 .compare201{grid-template-columns:min(40%,6.25em) 1fr 1fr}
-#admin #entries201 .compare201>*{padding:6px;font-size:14px}
-@media(max-width:800px){#admin #entries201 .compare201>*{font-size:13px}}
+#admin .formMemberToolsV140 .btn,
+#admin #review201 .btn {
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    white-space: nowrap
+}
 
-#admin #formPaginationV192[hidden]{display:none!important}
-#admin #formsPanel .surveyTabs{margin:0 0 14px}
+#admin .formMemberToolsV140 .btn {
+    height: 46px;
+    font-size: 14px
+}
+
+#admin .formMemberToolsV140 label {
+    min-width: 0
+}
+
+#admin .logHead204,
+#admin .logHead204>div:last-child,
+#admin .logFoot204 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+#admin .logHead204 p,
+#admin .logFoot204 {
+    color: #536985;
+    font-size: 14px;
+    margin: 8px 0 0
+}
+
+#admin .logTools204 {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 190px;
+    gap: 12px;
+    align-items: center;
+    margin: 22px 0 16px
+}
+
+#admin .logTools204 :is(select, input, .find203) {
+    width: 100%;
+    height: 46px;
+    min-width: 0;
+    margin: 0
+}
+
+#admin .logTools204 input[type=date] {
+    padding: 0 12px
+}
+
+#admin #entries201 {
+    border: 1px solid #dce5ef;
+    border-radius: 12px;
+    overflow: hidden
+}
+
+#admin #entries201 .logs204 {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 0
+}
+
+#admin .logs204 :is(td, th) {
+    padding: 14px;
+    text-align: left;
+    vertical-align: top;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+    border-bottom: 1px solid #e1e9f2
+}
+
+#admin .logs204 th {
+    color: #405775;
+    background: #f3f7fb;
+    font-size: 14px
+}
+
+#admin .logs204 tr:last-child td {
+    border-bottom: 0
+}
+
+#admin .logs204 th:nth-child(1) {
+    width: 19%
+}
+
+#admin .logs204 th:nth-child(4) {
+    width: 14%
+}
+
+#admin .logs204 th:nth-child(5) {
+    width: 32%
+}
+
+#admin .logs204 small {
+    display: block;
+    margin-top: 3px
+}
+
+#admin #entries201 .logs204 strong {
+    margin: 0;
+    padding: 2px 9px
+}
+
+#admin #entries201 .leave204 {
+    background: #eef1f6;
+    color: #475569
+}
+
+#admin #entries201 summary {
+    margin: 0 0 6px
+}
+
+#admin .logFoot204 {
+    margin-top: 16px
+}
+
+@media(max-width:1160px) {
+    #admin .formMemberToolsV140 {
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+    }
+
+    #admin .formMemberToolsV140 label {
+        grid-column: span 2
+    }
+}
+
+@media(max-width:800px) {
+
+    #admin .logTools204,
+    #admin .formMemberToolsV140 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px
+    }
+
+    #admin .logTools204 .find203 {
+        grid-row: 2;
+        grid-column: 1/-1
+    }
+
+    #admin .logTools204 input[type=date] {
+        font-size: 14px;
+        padding: 0 3px
+    }
+
+    #admin .logHead204>div:last-child {
+        width: 100%;
+        justify-content: start;
+        gap: 6px
+    }
+
+    #admin #review201 .btn,
+    #admin .formMemberToolsV140 .btn {
+        padding: 8px 5px;
+        font-size: 13px;
+        flex: auto
+    }
+
+    #admin #entries201 .logs204,
+    #admin .logs204 tbody {
+        display: block
+    }
+
+    #admin .logs204 thead {
+        display: none
+    }
+
+    #admin .logs204 tr {
+        display: block;
+        padding: 10px 12px;
+        border-bottom: 1px solid #dae5ef
+    }
+
+    #admin .logs204 td {
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr);
+        padding: 5px 0;
+        border: none;
+        font-size: 14px
+    }
+
+    #admin .logs204 td:before {
+        content: attr(data-caption);
+        color: #526884
+    }
+
+    #admin .logs204 td>* {
+        grid-column: 2;
+        justify-self: start
+    }
+
+    #admin .logs204 td details {
+        grid-column: 1/-1;
+        margin-top: 5px;
+        width: 100%
+    }
+
+    #admin .logs204 .compare201>* {
+        padding: 6px
+    }
+}
+
+#admin .logHead204 h2 {
+    margin: 0
+}
+
+#admin #entries201 .compare201 {
+    grid-template-columns: min(40%, 6.25em) 1fr 1fr
+}
+
+#admin #entries201 .compare201>* {
+    padding: 6px;
+    font-size: 14px
+}
+
+@media(max-width:800px) {
+    #admin #entries201 .compare201>* {
+        font-size: 13px
+    }
+}
+
+#admin #formPaginationV192[hidden] {
+    display: none !important
+}
+
+#admin #formsPanel .surveyTabs {
+    margin: 0 0 14px
+}
 
 /* v2.05 */
-#admin #editorPanel .editorHeadV181{align-items:center;gap:16px}
-#admin .editorHeadV181>div:first-child{min-width:0;flex:1}
-#admin .editorTitle205{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:6px}
-#admin #editorHeading{margin:0;overflow-wrap:anywhere;min-width:0}
-#admin #editorStateBadgeV181.state-draft{background:#eef2f7;color:#475b73}
-#admin #editorAutosaveStatusV184{color:#a34407;font-size:14px}
-#editorAutosaveStatusV184:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e67a18;vertical-align:middle;margin-right:6px}
-#admin #editorPanel .editorHeadActionsV181{flex:none}
-#admin #editorPanel .publishCheckButtonV183{background:#edf2f8;color:#203d5d}
-#admin #editorPanel .publishCheckButtonV183:hover{background:#dce6f1}
-#admin #editorStateActionV181.success{background:#13834a;color:white}
-#admin #editorStateActionV181.success:hover{background:#10683c}
-#admin #editorPanel .editorHistoryActionsV184{align-self:center;margin-left:auto;flex:none;gap:4px}
-#admin #editorPanel .editorHistoryActionsV184 .btn{border:none;background:transparent;box-shadow:none;color:#254569;font-size:24px;min-height:42px;padding:5px;width:42px}
-#admin #editorPanel .editorHistoryActionsV184 .btn:disabled,#admin #share200:disabled,#admin #shareFormBtnV192:disabled{opacity:.4;cursor:not-allowed}
-#admin #editorPanel .editorHistoryActionsV184 .btn:enabled:is(:hover,:focus-visible){background:#e2ebf7;color:#174e98}
-@media(max-width:800px){
- #admin #editorPanel .editorHeadV181{flex-direction:column;align-items:stretch}
- #admin #editorPanel .editorHeadActionsV181 .btn{flex:1}
- #admin #editorPanel .editorToolbarV181{gap:6px}
+#admin #editorPanel .editorHeadV181 {
+    align-items: center;
+    gap: 16px
+}
+
+#admin .editorHeadV181>div:first-child {
+    min-width: 0;
+    flex: 1
+}
+
+#admin .editorTitle205 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 6px
+}
+
+#admin #editorHeading {
+    margin: 0;
+    overflow-wrap: anywhere;
+    min-width: 0
+}
+
+#admin #editorStateBadgeV181.state-draft {
+    background: #eef2f7;
+    color: #475b73
+}
+
+#admin #editorAutosaveStatusV184 {
+    color: #a34407;
+    font-size: 14px
+}
+
+#editorAutosaveStatusV184:before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e67a18;
+    vertical-align: middle;
+    margin-right: 6px
+}
+
+#admin #editorPanel .editorHeadActionsV181 {
+    flex: none
+}
+
+#admin #editorPanel .publishCheckButtonV183 {
+    background: #edf2f8;
+    color: #203d5d
+}
+
+#admin #editorPanel .publishCheckButtonV183:hover {
+    background: #dce6f1
+}
+
+#admin #editorStateActionV181.success {
+    background: #13834a;
+    color: white
+}
+
+#admin #editorStateActionV181.success:hover {
+    background: #10683c
+}
+
+#admin #editorPanel .editorHistoryActionsV184 {
+    align-self: center;
+    margin-left: auto;
+    flex: none;
+    gap: 4px
+}
+
+#admin #editorPanel .editorHistoryActionsV184 .btn {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    color: #254569;
+    font-size: 24px;
+    min-height: 42px;
+    padding: 5px;
+    width: 42px
+}
+
+#admin #editorPanel .editorHistoryActionsV184 .btn:disabled,
+#admin #share200:disabled,
+#admin #shareFormBtnV192:disabled {
+    opacity: .4;
+    cursor: not-allowed
+}
+
+#admin #editorPanel .editorHistoryActionsV184 .btn:enabled:is(:hover, :focus-visible) {
+    background: #e2ebf7;
+    color: #174e98
+}
+
+@media(max-width:800px) {
+    #admin #editorPanel .editorHeadV181 {
+        flex-direction: column;
+        align-items: stretch
+    }
+
+    #admin #editorPanel .editorHeadActionsV181 .btn {
+        flex: 1
+    }
+
+    #admin #editorPanel .editorToolbarV181 {
+        gap: 6px
+    }
 }
 
 /* === v2.06 UI & Mobile Polish (consolidated P0-P2) === */
-:root{
- --ui-primary:#235fbd;
- --ui-primary-hover:#1b4ea0;
- --ui-primary-soft:#e9f2ff;
- --ui-primary-border:#bdd6ff;
- --ui-primary-ink:#104eac;
+:root {
+    --ui-primary: #235fbd;
+    --ui-primary-hover: #1b4ea0;
+    --ui-primary-soft: #e9f2ff;
+    --ui-primary-border: #bdd6ff;
+    --ui-primary-ink: #104eac;
 }
 
 /* 1. Overlay z-index hierarchy: toast & loading must sit above modals and mobile bars */
-.toast{
- z-index:12000!important;
- box-shadow:0 10px 28px rgba(15,32,54,.24);
- max-width:min(420px,calc(100vw - 24px));
+.toast {
+    z-index: 12000 !important;
+    box-shadow: 0 10px 28px rgba(15, 32, 54, .24);
+    max-width: min(420px, calc(100vw - 24px));
 }
-.pageLoading{z-index:11500!important}
-#top200{
- opacity:.9;
- background:rgba(255,255,255,.9);
- backdrop-filter:blur(6px);
- transition:opacity .16s,transform .16s,background-color .16s;
+
+.pageLoading {
+    z-index: 11500 !important
 }
-#top200:hover{opacity:1}
+
+#top200 {
+    opacity: .9;
+    background: rgba(255, 255, 255, .9);
+    backdrop-filter: blur(6px);
+    transition: opacity .16s, transform .16s, background-color .16s;
+}
+
+#top200:hover {
+    opacity: 1
+}
+
+/* 2. Active top navigation indicator (desktop & mobile) */
+.adminShell .topNavLinks>.nav.active,
+.adminShell .topNavLinks>.nav.active:not(:hover):not(:focus-visible),
+.adminShell .topNavGroup:has(.nav.active)>summary,
+.adminShell .topNavGroup:has(.nav.active):not([open])>summary:not(:hover):not(:focus-visible) {
+    background: var(--ui-primary-soft);
+    color: var(--ui-primary-ink);
+    font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--ui-primary);
+}
+
+.adminShell .topNavMenu .nav.active,
+.adminShell .topNavMenu .nav.active:not(:hover):not(:focus-visible) {
+    background: var(--ui-primary-soft);
+    color: var(--ui-primary-ink);
+    font-weight: 700;
+}
 
 /* 3. Hide global survey switcher on non-survey views and new-form creation */
-#admin:is([data-active-panel="membersPanel"],[data-active-panel="review201"],[data-active-panel="trashPanel"]) .adminHead .adminTools,
-#admin[data-active-panel="editorPanel"][data-editor-mode="new"] .adminHead .adminTools{
- display:none!important;
+#admin:is([data-active-panel="membersPanel"], [data-active-panel="review201"], [data-active-panel="trashPanel"]) .adminHead .adminTools,
+#admin[data-active-panel="editorPanel"][data-editor-mode="new"] .adminHead .adminTools {
+    display: none !important;
 }
 
 /* 4. Unified admin accent palette (System Blue primary; green for publish/export; red for danger) */
 #admin #resultsPanel .resultViewTabsV170 button[aria-selected="true"],
-#admin #resultsPanel .resultViewTabsV170 button.active{
- background:var(--ui-primary-soft);
- color:var(--ui-primary-ink);
- border:1px solid var(--ui-primary-border);
- box-shadow:none;
- font-weight:700;
+#admin #resultsPanel .resultViewTabsV170 button.active {
+    background: var(--ui-primary-soft);
+    color: var(--ui-primary-ink);
+    border: 1px solid var(--ui-primary-border);
+    box-shadow: none;
+    font-weight: 700;
 }
+
 #notificationCenterMaskV194 #download200,
 #notificationCenterMaskV194 .btn.primary,
-#admin .progress200>.btn{
- background:var(--ui-primary);
- border-color:var(--ui-primary);
- color:#fff;
+#admin .progress200>.btn {
+    background: var(--ui-primary);
+    border-color: var(--ui-primary);
+    color: #fff;
 }
+
 #notificationCenterMaskV194 #download200:enabled:hover,
 #notificationCenterMaskV194 .btn.primary:enabled:hover,
-#admin .progress200>.btn:hover{
- background:var(--ui-primary-hover);
- border-color:var(--ui-primary-hover);
+#admin .progress200>.btn:hover {
+    background: var(--ui-primary-hover);
+    border-color: var(--ui-primary-hover);
 }
-#notificationCenterMaskV194 .notificationThemesV194 label:has(input:checked){
- border-color:var(--ui-primary);
- background:var(--ui-primary-soft);
- box-shadow:0 0 0 2px rgba(35,95,189,.12);
+
+#notificationCenterMaskV194 .notificationThemesV194 label:has(input:checked) {
+    border-color: var(--ui-primary);
+    background: var(--ui-primary-soft);
+    box-shadow: 0 0 0 2px rgba(35, 95, 189, .12);
 }
-.dept200 i{background:var(--ui-primary)}
-#resultAnalysis .pick202{
- background:#f3f8ff;
- border-color:#cfe0f7;
- color:#154a8a;
+
+.dept200 i {
+    background: var(--ui-primary)
 }
-.pick202 i{background:var(--ui-primary)}
+
+#resultAnalysis .pick202 {
+    background: #f3f8ff;
+    border-color: #cfe0f7;
+    color: #154a8a;
+}
+
+.pick202 i {
+    background: var(--ui-primary)
+}
 
 /* 5. Clean focus rings & link polish */
 #notificationCenterMaskV194 .find203 input:focus,
-#admin .search200 input:focus{
- outline:0;
- border-color:#2f78ba;
- box-shadow:0 0 0 3px rgba(47,120,186,.14);
+#admin .search200 input:focus {
+    outline: 0;
+    border-color: #2f78ba;
+    box-shadow: 0 0 0 3px rgba(47, 120, 186, .14);
 }
-#notificationCenterMaskV194 .notificationComposeV194{padding-bottom:14px}
-#admin #formsPanel td a{
- color:#245796;
- text-decoration:none;
+
+#notificationCenterMaskV194 .notificationComposeV194 {
+    padding-bottom: 14px
 }
-#admin #formsPanel td a:hover{text-decoration:underline}
+
+#admin #formsPanel td a {
+    color: #245796;
+    text-decoration: none;
+}
+
+#admin #formsPanel td a:hover {
+    text-decoration: underline
+}
 
 /* 6. Editor sticky save bar & outline drawer ergonomics */
-#admin #editorPanel .editorSaveActionsV181{
- position:sticky!important;
- bottom:0!important;
- z-index:40;
- margin:16px 0 0!important;
- padding:12px 24px calc(12px + env(safe-area-inset-bottom))!important;
- border-top:1px solid var(--edge203);
- border-left:0;
- border-right:0;
- border-bottom:0;
- border-radius:0 0 14px 14px;
- background:rgba(255,255,255,.96)!important;
- backdrop-filter:blur(8px);
- box-shadow:0 -6px 20px rgba(16,47,83,.08)!important;
+#admin #editorPanel .editorSaveActionsV181 {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 40;
+    margin: 16px 0 0 !important;
+    padding: 12px 24px calc(12px + env(safe-area-inset-bottom)) !important;
+    border-top: 1px solid var(--edge203);
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 0 0 14px 14px;
+    background: rgba(255, 255, 255, .96) !important;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 -6px 20px rgba(16, 47, 83, .08) !important;
 }
-.editorOutlineV184>div{cursor:pointer;user-select:none}
-.editorOutlineV184>div button{transition:transform .16s ease}
+
+.editorOutlineV184>div {
+    cursor: pointer;
+    user-select: none
+}
+
+.editorOutlineV184>div button {
+    transition: transform .16s ease
+}
 
 /* 7. Member panel secondary actions wrapper: transparent on desktop, compact dropdown on mobile */
 #membersPanel details.mobileActionsMenu206,
-#membersPanel .mobileActionsDrop206{display:contents}
-#membersPanel details.mobileActionsMenu206>summary{display:none}
+#membersPanel .mobileActionsDrop206 {
+    display: contents
+}
+
+#membersPanel details.mobileActionsMenu206>summary {
+    display: none
+}
 
 /* 8. Modal dynamic viewport height (dvh) for mobile browser chrome */
 .dialogCard,
@@ -322,305 +1296,471 @@
 .notificationCenterV192,
 .formHistoryV192,
 .shareCenterV192,
-.notificationCenterV194{
- max-height:calc(100dvh - 32px);
+.notificationCenterV194 {
+    max-height: calc(100dvh - 32px);
 }
-.modalMask .modalActions{
- padding-bottom:max(12px,env(safe-area-inset-bottom));
+
+.modalMask .modalActions {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
 }
 
 /* 9. Front-end respondent touch ergonomics, identity alignment & stepper fix */
-.frontShell .ratingStar{
- width:44px;
- height:44px;
- font-size:30px;
+.frontShell .ratingStar {
+    width: 44px;
+    height: 44px;
+    font-size: 30px;
 }
-.combo202{scroll-margin-top:16px}
-.frontShell .identityGrid{
- align-items:start!important;
+
+.combo202 {
+    scroll-margin-top: 16px
 }
+
+.frontShell .identityGrid {
+    align-items: start !important;
+}
+
 .frontShell .identityGrid>label,
-.frontShell .identityGrid>.combo202{
- display:grid;
- gap:7px;
- margin:0;
- min-width:0;
+.frontShell .identityGrid>.combo202 {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    min-width: 0;
 }
-.frontShell .identityGrid>.combo202>label{
- display:block;
- margin:0;
- font-weight:900;
- line-height:1.65;
+
+.frontShell .identityGrid>.combo202>label {
+    display: block;
+    margin: 0;
+    font-weight: 900;
+    line-height: 1.65;
 }
+
 .frontShell .identityGrid input,
-.frontShell .identityGrid select{
- margin-top:0!important;
- width:100%;
- height:52px;
- min-height:52px;
- padding:10px 14px;
- border:1px solid #ccd9dd;
- border-radius:10px;
- background:#fff;
- color:var(--front-text,#183044);
- font-weight:400;
- box-sizing:border-box;
+.frontShell .identityGrid select {
+    margin-top: 0 !important;
+    width: 100%;
+    height: 52px;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 1px solid #ccd9dd;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--front-text, #183044);
+    font-weight: 400;
+    box-sizing: border-box;
 }
-.frontShell .identityGrid .combo202 input{
- padding-right:38px;
+
+.frontShell .identityGrid .combo202 input {
+    padding-right: 38px;
 }
+
 .frontShell .identityGrid input:disabled,
-.frontShell .identityGrid select:disabled{
- background:#f4f7fa;
- color:#7a8ea3;
- border-color:#d7e2ec;
- opacity:1;
- cursor:not-allowed;
+.frontShell .identityGrid select:disabled {
+    background: #f4f7fa;
+    color: #7a8ea3;
+    border-color: #d7e2ec;
+    opacity: 1;
+    cursor: not-allowed;
 }
-.frontShell .combo202:after{
- bottom:23px;
- right:16px;
- width:7px;
- height:7px;
- border-color:#4b627a;
+
+.frontShell .combo202:after {
+    bottom: 23px;
+    right: 16px;
+    width: 7px;
+    height: 7px;
+    border-color: #4b627a;
 }
+
 /* Fix section stepper labels crushed to 8px by .frontSectionProgressV182 b */
-.frontSectionProgressV182 .frontSectionStepsV187 li b{
- height:auto!important;
- flex:none!important;
- border-radius:0!important;
- background:transparent!important;
- line-height:1.45;
- padding:0 4px;
- max-width:min(160px,100%);
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
-}
-.frontSectionProgressV182>div>b i{
- background:linear-gradient(90deg,var(--front-accent,#245f9e),color-mix(in srgb,var(--front-accent,#245f9e) 68%,#42bba7));
+.frontSectionProgressV182 .frontSectionStepsV187 li b {
+    height: auto !important;
+    flex: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    line-height: 1.45;
+    padding: 0 4px;
+    max-width: min(160px, 100%);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-@media(max-width:980px){
- /* Keep mobile outline title visible when collapsed so users can tap to expand */
- .outlineCollapsedV184 .editorOutlineV184{
-  height:auto!important;
-  border-radius:11px;
- }
- .outlineCollapsedV184 .editorOutlineV184 strong{display:block!important}
- .outlineCollapsedV184 .editorOutlineV184>div{border-bottom:0;padding:10px 14px}
- .outlineCollapsedV184 .editorOutlineV184>div button{transform:rotate(-90deg)}
- .editorOutlineV184>div button{transform:rotate(90deg)}
+.frontSectionProgressV182>div>b i {
+    background: linear-gradient(90deg, var(--front-accent, #245f9e), color-mix(in srgb, var(--front-accent, #245f9e) 68%, #42bba7));
 }
 
-@media(max-width:960px){
- /* Fix white gap on right of mobile card headers caused by desktop max-width:300px */
- #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption]{
-  max-width:none!important;
-  width:100%!important;
-  box-sizing:border-box;
- }
- /* Turn survey list title cell into a clean left-aligned card header */
- #admin #formsPanel .dataTable:not(#list202 .dataTable) tbody td[data-caption="問卷"]{
-  display:flex!important;
-  flex-direction:column;
-  align-items:flex-start!important;
-  text-align:left!important;
-  gap:3px;
-  padding:12px 14px;
- }
- #admin #formsPanel .dataTable:not(#list202 .dataTable) tbody td[data-caption="問卷"]:before{display:none}
- #admin #formsPanel .dataTable:not(#list202 .dataTable) tbody td[data-caption="問卷"]>*{
-  justify-self:start!important;
-  align-self:flex-start!important;
-  text-align:left!important;
- }
+@media(max-width:980px) {
+
+    /* Keep mobile outline title visible when collapsed so users can tap to expand */
+    .outlineCollapsedV184 .editorOutlineV184 {
+        height: auto !important;
+        border-radius: 11px;
+    }
+
+    .outlineCollapsedV184 .editorOutlineV184 strong {
+        display: block !important
+    }
+
+    .outlineCollapsedV184 .editorOutlineV184>div {
+        border-bottom: 0;
+        padding: 10px 14px
+    }
+
+    .outlineCollapsedV184 .editorOutlineV184>div button {
+        transform: rotate(-90deg)
+    }
+
+    .editorOutlineV184>div button {
+        transform: rotate(90deg)
+    }
 }
 
-@media(max-width:900px){
- /* Prevent iOS Safari scroll jank and input auto-zoom */
- body[data-front-theme] .frontShell{background-attachment:scroll!important}
- #admin input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),
- #admin select,
- #admin textarea,
- #front input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),
- #front select,
- #front textarea,
- .modalMask input:not([type=checkbox]):not([type=radio]):not([type=color]),
- .modalMask select,
- .modalMask textarea{
-  font-size:16px;
- }
+@media(max-width:960px) {
+
+    /* Fix white gap on right of mobile card headers caused by desktop max-width:300px */
+    #admin .panel .dataTable:not(#list202 .dataTable) tbody td[data-caption] {
+        max-width: none !important;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* Turn survey list title cell into a clean left-aligned card header */
+    #admin #formsPanel .dataTable:not(#list202 .dataTable) tbody td[data-caption="問卷"] {
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start !important;
+        text-align: left !important;
+        gap: 3px;
+        padding: 12px 14px;
+    }
+
+    #admin #formsPanel .dataTable:not(#list202 .dataTable) tbody td[data-caption="問卷"]:before {
+        display: none
+    }
+
+    #admin #formsPanel .dataTable:not(#list202 .dataTable) tbody td[data-caption="問卷"]>* {
+        justify-self: start !important;
+        align-self: flex-start !important;
+        text-align: left !important;
+    }
 }
 
-@media(max-width:760px){
- /* Keep front-end mobile header pills side-by-side & bottom action bar full-width when single button */
- .frontHeader .frontActions{
-  flex-direction:row!important;
-  align-items:center!important;
-  flex-wrap:wrap;
-  gap:8px;
- }
- .frontMobileActionsV187{
-  grid-template-columns:none!important;
-  grid-auto-flow:column;
-  grid-auto-columns:minmax(0,1fr);
- }
- /* Compact editor tab + undo/redo into a single horizontal toolbar row on mobile */
- #admin #editorPanel .editorToolbarV181{
-  flex-direction:row!important;
-  align-items:center!important;
-  padding:7px 10px!important;
-  gap:6px!important;
- }
- #admin #editorPanel .editorTabsV181{
-  flex:1;
-  min-width:0;
-  gap:2px;
- }
- #admin #editorPanel .editorTabsV181 button{
-  min-height:36px;
-  padding:6px 4px!important;
-  font-size:13px;
- }
- #admin #editorPanel .editorHistoryActionsV184{
-  margin-left:0;
-  gap:2px;
- }
- #admin #editorPanel .editorHistoryActionsV184 .btn{
-  width:34px;
-  min-width:34px;
-  min-height:36px;
-  padding:2px;
-  font-size:20px;
- }
- /* Trim hero heights on mobile so first question enters viewport sooner */
- body[data-front-theme] .frontMain>.formHero.heroStyleImageV188{min-height:188px;padding:18px 16px}
- body[data-front-theme] .frontMain>.formHero.heroStyleBannerV188{min-height:124px;padding:20px 18px}
- /* Modal dynamic height on narrow screens */
- .dialogCard,
- .responseEditCard,
- .memberImportReviewCard,
- .publishReviewCardV183,
- .templatePickerCardV185,
- .questionImportCardV185,
- .notificationCenterV192,
- .formHistoryV192,
- .shareCenterV192{
-  max-height:calc(100dvh - 16px)!important;
- }
+@media(max-width:900px) {
+
+    /* Prevent iOS Safari scroll jank and input auto-zoom */
+    body[data-front-theme] .frontShell {
+        background-attachment: scroll !important
+    }
+
+    #admin input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),
+    #admin select,
+    #admin textarea,
+    #front input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),
+    #front select,
+    #front textarea,
+    .modalMask input:not([type=checkbox]):not([type=radio]):not([type=color]),
+    .modalMask select,
+    .modalMask textarea {
+        font-size: 16px;
+    }
 }
 
-@media(max-width:680px){
- /* Compact mobile sticky top nav (~30px shorter) */
- .adminShell .side.topNav{padding:6px 12px 5px;gap:5px 8px}
- .adminShell .topNav .topBrandLogo{width:min(176px,calc(100vw - 68px));min-width:130px;max-height:32px}
- .mobileAccountMenuV156{flex:0 0 34px}
- .mobileAccountMenuV156>summary{width:34px;height:34px}
- .mobileAccountMenuV156>summary svg{width:19px;height:19px}
- .adminShell .topNavLinks{padding-top:5px;gap:4px}
- .adminShell .topNavLinks>.nav,.adminShell .topNavGroup>summary{min-height:36px;padding:6px 4px;font-size:13.5px}
+@media(max-width:760px) {
 
- /* Reclaim above-the-fold vertical space */
- .adminShell .main{padding:10px 10px 44px}
- .adminShell .adminPageHead.compactAdminToolbar{gap:8px;margin-bottom:10px}
- .compactAdminToolbar #panelTitle{font-size:20px;line-height:1.3}
- #admin[data-active-panel="formsPanel"] .adminHead .adminTools{display:none!important}
- #admin .adminHead .adminTools{grid-template-columns:40px 40px minmax(0,1fr)!important;gap:6px!important}
- #admin .adminTools #activeFormSelect{height:42px!important;min-height:42px!important;padding-top:0;padding-bottom:0}
- #admin .adminHead .adminTools .toolBtn{height:40px!important;min-height:40px!important;font-size:14px}
+    /* Keep front-end mobile header pills side-by-side & bottom action bar full-width when single button */
+    .frontHeader .frontActions {
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
 
- /* Avoid duplicate H1 + H2 page titles on mobile */
- #admin:is([data-active-panel="resultsPanel"],[data-active-panel="membersPanel"],[data-active-panel="permissionsPanel"],[data-active-panel="progressPanel"]) .panel.active>.card>.sectionHead h2{display:none}
- #admin:is([data-active-panel="resultsPanel"],[data-active-panel="membersPanel"],[data-active-panel="permissionsPanel"],[data-active-panel="progressPanel"]) .panel.active>.card>.sectionHead p{margin-top:0}
+    .frontMobileActionsV187 {
+        grid-template-columns: none !important;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+    }
 
- /* Compact survey category tabs without horizontal overflow */
- #admin #formsPanel .surveyTabs{gap:6px;margin-bottom:10px}
- #admin #formsPanel .surveyTabs button{min-height:36px;padding:6px 6px!important;font-size:13px}
+    /* Compact editor tab + undo/redo into a single horizontal toolbar row on mobile */
+    #admin #editorPanel .editorToolbarV181 {
+        flex-direction: row !important;
+        align-items: center !important;
+        padding: 7px 10px !important;
+        gap: 6px !important;
+    }
 
- /* Compact member panel secondary actions into 1 dropdown beside primary CTA */
- #membersPanel .sectionHead>.buttonRow{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:8px;
-  width:100%;
- }
- #membersPanel details.mobileActionsMenu206{display:block;position:relative}
- #membersPanel details.mobileActionsMenu206>summary{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  width:100%;
-  min-height:42px;
-  list-style:none;
-  cursor:pointer;
- }
- #membersPanel details.mobileActionsMenu206>summary::-webkit-details-marker{display:none}
- #membersPanel details.mobileActionsMenu206>summary:after{content:"▾";font-size:12px}
- #membersPanel details.mobileActionsMenu206[open]>summary:after{content:"▴"}
- #membersPanel .mobileActionsDrop206{
-  display:grid;
-  gap:6px;
-  position:absolute;
-  top:calc(100% + 6px);
-  left:0;
-  right:0;
-  z-index:60;
-  padding:8px;
-  border:1px solid var(--edge203);
-  border-radius:12px;
-  background:#fff;
-  box-shadow:0 12px 28px rgba(16,47,83,.16);
- }
- #membersPanel .mobileActionsDrop206 .btn{width:100%;margin:0;min-height:40px;font-size:14px}
+    #admin #editorPanel .editorTabsV181 {
+        flex: 1;
+        min-width: 0;
+        gap: 2px;
+    }
 
- /* Compact 2-row sticky save bar on mobile editor (no orphan 3rd row) */
- #admin #editorPanel .editorSaveActionsV181{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:6px 8px;
-  padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;
- }
- #admin #editorPanel .editorSaveActionsV181 .btn{width:100%;min-height:38px;padding:6px 8px;font-size:14px}
- #admin #editorPanel .editorSaveActionsV181 :is(#shareFormBtnV192,#formHistoryBtnV192){
-  min-height:32px;
-  padding:4px 8px;
-  font-size:13px;
-  background:#f4f7fb;
- }
- #admin #editorPanel .editorSaveActionsV181 #saveFormBtn{order:4;min-height:40px;font-weight:700}
- #admin #editorPanel .editorSaveActionsV181 .btn:last-child{order:3}
+    #admin #editorPanel .editorTabsV181 button {
+        min-height: 36px;
+        padding: 6px 4px !important;
+        font-size: 13px;
+    }
 
- /* Mobile toast & floating scroll-to-top clearance */
- .toast{
-  left:12px;
-  right:12px;
-  bottom:calc(16px + env(safe-area-inset-bottom));
-  text-align:center;
- }
- body:has(.frontMobileActionsV187) .toast,
- body:has(#editorPanel.active) .toast{
-  bottom:calc(86px + env(safe-area-inset-bottom));
- }
- #top200{
-  width:38px;
-  height:38px;
-  right:12px;
-  bottom:calc(16px + env(safe-area-inset-bottom));
-  font-size:20px;
- }
- body:has(.frontMobileActionsV187) #top200{
-  bottom:calc(78px + env(safe-area-inset-bottom));
- }
- body:has(#editorPanel.active) #top200{
-  bottom:calc(132px + env(safe-area-inset-bottom));
- }
+    #admin #editorPanel .editorHistoryActionsV184 {
+        margin-left: 0;
+        gap: 2px;
+    }
+
+    #admin #editorPanel .editorHistoryActionsV184 .btn {
+        width: 34px;
+        min-width: 34px;
+        min-height: 36px;
+        padding: 2px;
+        font-size: 20px;
+    }
+
+    /* Trim hero heights on mobile so first question enters viewport sooner */
+    body[data-front-theme] .frontMain>.formHero.heroStyleImageV188 {
+        min-height: 188px;
+        padding: 18px 16px
+    }
+
+    body[data-front-theme] .frontMain>.formHero.heroStyleBannerV188 {
+        min-height: 124px;
+        padding: 20px 18px
+    }
+
+    /* Modal dynamic height on narrow screens */
+    .dialogCard,
+    .responseEditCard,
+    .memberImportReviewCard,
+    .publishReviewCardV183,
+    .templatePickerCardV185,
+    .questionImportCardV185,
+    .notificationCenterV192,
+    .formHistoryV192,
+    .shareCenterV192 {
+        max-height: calc(100dvh - 16px) !important;
+    }
 }
 
-@media(max-width:600px){
- /* Balanced 5-column rows for 6–10 point scale questions on phones */
- .frontShell .scaleQuestion .scaleOptions:has(.scaleOption:nth-child(6)){
-  grid-template-columns:repeat(5,minmax(0,1fr));
- }
+@media(max-width:680px) {
+
+    /* Compact mobile sticky top nav (~30px shorter) */
+    .adminShell .side.topNav {
+        padding: 6px 12px 5px;
+        gap: 5px 8px
+    }
+
+    .adminShell .topNav .topBrandLogo {
+        width: min(176px, calc(100vw - 68px));
+        min-width: 130px;
+        max-height: 32px
+    }
+
+    .mobileAccountMenuV156 {
+        flex: 0 0 34px
+    }
+
+    .mobileAccountMenuV156>summary {
+        width: 34px;
+        height: 34px
+    }
+
+    .mobileAccountMenuV156>summary svg {
+        width: 19px;
+        height: 19px
+    }
+
+    .adminShell .topNavLinks {
+        padding-top: 5px;
+        gap: 4px
+    }
+
+    .adminShell .topNavLinks>.nav,
+    .adminShell .topNavGroup>summary {
+        min-height: 36px;
+        padding: 6px 4px;
+        font-size: 13.5px
+    }
+
+    /* Reclaim above-the-fold vertical space */
+    .adminShell .main {
+        padding: 10px 10px 44px
+    }
+
+    .adminShell .adminPageHead.compactAdminToolbar {
+        gap: 8px;
+        margin-bottom: 10px
+    }
+
+    .compactAdminToolbar #panelTitle {
+        font-size: 20px;
+        line-height: 1.3
+    }
+
+    #admin[data-active-panel="formsPanel"] .adminHead .adminTools {
+        display: none !important
+    }
+
+    #admin .adminHead .adminTools {
+        grid-template-columns: 40px 40px minmax(0, 1fr) !important;
+        gap: 6px !important
+    }
+
+    #admin .adminTools #activeFormSelect {
+        height: 42px !important;
+        min-height: 42px !important;
+        padding-top: 0;
+        padding-bottom: 0
+    }
+
+    #admin .adminHead .adminTools .toolBtn {
+        height: 40px !important;
+        min-height: 40px !important;
+        font-size: 14px
+    }
+
+    /* Avoid duplicate H1 + H2 page titles on mobile */
+    #admin:is([data-active-panel="resultsPanel"], [data-active-panel="membersPanel"], [data-active-panel="permissionsPanel"], [data-active-panel="progressPanel"]) .panel.active>.card>.sectionHead h2 {
+        display: none
+    }
+
+    #admin:is([data-active-panel="resultsPanel"], [data-active-panel="membersPanel"], [data-active-panel="permissionsPanel"], [data-active-panel="progressPanel"]) .panel.active>.card>.sectionHead p {
+        margin-top: 0
+    }
+
+    /* Compact survey category tabs without horizontal overflow */
+    #admin #formsPanel .surveyTabs {
+        gap: 6px;
+        margin-bottom: 10px
+    }
+
+    #admin #formsPanel .surveyTabs button {
+        min-height: 36px;
+        padding: 6px 6px !important;
+        font-size: 13px
+    }
+
+    /* Compact member panel secondary actions into 1 dropdown beside primary CTA */
+    #membersPanel .sectionHead>.buttonRow {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+        width: 100%;
+    }
+
+    #membersPanel details.mobileActionsMenu206 {
+        display: block;
+        position: relative
+    }
+
+    #membersPanel details.mobileActionsMenu206>summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        min-height: 42px;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    #membersPanel details.mobileActionsMenu206>summary::-webkit-details-marker {
+        display: none
+    }
+
+    #membersPanel details.mobileActionsMenu206>summary:after {
+        content: "▾";
+        font-size: 12px
+    }
+
+    #membersPanel details.mobileActionsMenu206[open]>summary:after {
+        content: "▴"
+    }
+
+    #membersPanel .mobileActionsDrop206 {
+        display: grid;
+        gap: 6px;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        z-index: 60;
+        padding: 8px;
+        border: 1px solid var(--edge203);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 12px 28px rgba(16, 47, 83, .16);
+    }
+
+    #membersPanel .mobileActionsDrop206 .btn {
+        width: 100%;
+        margin: 0;
+        min-height: 40px;
+        font-size: 14px
+    }
+
+    /* Compact 2-row sticky save bar on mobile editor (no orphan 3rd row) */
+    #admin #editorPanel .editorSaveActionsV181 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 8px;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) !important;
+    }
+
+    #admin #editorPanel .editorSaveActionsV181 .btn {
+        width: 100%;
+        min-height: 38px;
+        padding: 6px 8px;
+        font-size: 14px
+    }
+
+    #admin #editorPanel .editorSaveActionsV181 :is(#shareFormBtnV192, #formHistoryBtnV192) {
+        min-height: 32px;
+        padding: 4px 8px;
+        font-size: 13px;
+        background: #f4f7fb;
+    }
+
+    #admin #editorPanel .editorSaveActionsV181 #saveFormBtn {
+        order: 4;
+        min-height: 40px;
+        font-weight: 700
+    }
+
+    #admin #editorPanel .editorSaveActionsV181 .btn:last-child {
+        order: 3
+    }
+
+    /* Mobile toast & floating scroll-to-top clearance */
+    .toast {
+        left: 12px;
+        right: 12px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        text-align: center;
+    }
+
+    body:has(.frontMobileActionsV187) .toast,
+    body:has(#editorPanel.active) .toast {
+        bottom: calc(86px + env(safe-area-inset-bottom));
+    }
+
+    #top200 {
+        width: 38px;
+        height: 38px;
+        right: 12px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        font-size: 20px;
+    }
+
+    body:has(.frontMobileActionsV187) #top200 {
+        bottom: calc(78px + env(safe-area-inset-bottom));
+    }
+
+    body:has(#editorPanel.active) #top200 {
+        bottom: calc(132px + env(safe-area-inset-bottom));
+    }
+}
+
+@media(max-width:600px) {
+
+    /* Balanced 5-column rows for 6–10 point scale questions on phones */
+    .frontShell .scaleQuestion .scaleOptions:has(.scaleOption:nth-child(6)) {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
 }
