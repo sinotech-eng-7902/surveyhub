@@ -90,7 +90,7 @@ window.SurveyExperience=(()=>{
   }
   function setAllOption(i,enabled){
     draftQuestions[i]=normalizeQuestion(draftQuestions[i]);
-    draftQuestions[i].settings.allowSelectAll=enabled;formDirty=true;
+    draftQuestions[i].settings.allowSelectAll=enabled;markFormDirty();
   }
   function toggleAll(button){
     const boxes=[...button.nextElementSibling.querySelectorAll('input[type=checkbox]:enabled')];

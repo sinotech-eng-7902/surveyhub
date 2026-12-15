@@ -136,31 +136,9 @@ window.Review201=(()=>{
     return firebase.firestore.Timestamp.fromDate(d);
   }
   function times(data){return {startTimestamp:dateStamp(data.startTime),deadlineTimestamp:dateStamp(data.deadline)}}
-  async function migrate(){
-    if(!isSystemAdmin)return;
-    const list=forms.filter(f=>!f.deleted&&['deadline','startTime'].some(k=>f[k]&&!f[k==='deadline'?'deadlineTimestamp':'startTimestamp']));
-    if(!list.length)return notify('沒有需要補齊時間的問卷。');
-    if(!await confirmDialog('將依臺灣時間補齊 '+list.length+' 份問卷的伺服器時間欄位。原日期、回覆與狀態不變。','補齊舊問卷時間'))return;
-    let done=0;
-    for(const f of list){
-      if(!isSystemAdmin)break;
-      try{
-        const ref=doc('universalForms',f.id);
-        const changed=await db.runTransaction(async tx=>{
-          const snap=await tx.get(ref);if(!snap.exists||snap.data().deleted)return false;
-          const row=snap.data(),data=times(row);
-          if(!Object.keys(data).some(k=>data[k]&&!row[k]))return false;
-          tx.update(ref,data);return true;
-        });
-        if(changed)done++;
-      }catch{console.warn('無法補齊時間',f.id)}
-    }
-    await record('補齊時間',done+' 份問卷');
-    await loadAdminData();notify('已補齊 '+done+' 份，略過或失敗 '+(list.length-done)+' 份。');
-  }
   function changed(f,r,next){
     const fields=(f.questions||[]).filter(q=>JSON.stringify(r.answers?.[q.id])!==JSON.stringify(next.answers?.[q.id])).map(q=>q.title);
     return record('編輯回覆',f.title,{participant:r.memberName},{participant:next.memberName,fields},f.id);
   }
-  return {record,beginDelete,removeForm,login,leave,reset,historyPage,filterRows,exportRows,times,migrate,changed};
+  return {record,beginDelete,removeForm,login,leave,reset,historyPage,filterRows,exportRows,times,changed};
 })();

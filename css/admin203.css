@@ -157,7 +157,7 @@
 #admin #entries201 .leave204{background:#eef1f6;color:#475569}
 #admin #entries201 summary{margin:0 0 6px}
 #admin .logFoot204{margin-top:16px}
-#admin .legacy204{margin:18px 4px;font-size:14px}
+
 @media(max-width:1160px){
  #admin .formMemberToolsV140{grid-template-columns:repeat(4,minmax(0,1fr))}
  #admin .formMemberToolsV140 label{grid-column:span 2}
@@ -185,3 +185,26 @@
 
 #admin #formPaginationV192[hidden]{display:none!important}
 #admin #formsPanel .surveyTabs{margin:0 0 14px}
+
+/* v2.05 */
+#admin #editorPanel .editorHeadV181{align-items:center;gap:16px}
+#admin .editorHeadV181>div:first-child{min-width:0;flex:1}
+#admin .editorTitle205{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:6px}
+#admin #editorHeading{margin:0;overflow-wrap:anywhere;min-width:0}
+#admin #editorStateBadgeV181.state-draft{background:#eef2f7;color:#475b73}
+#admin #editorAutosaveStatusV184{color:#a34407;font-size:14px}
+#editorAutosaveStatusV184:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e67a18;vertical-align:middle;margin-right:6px}
+#admin #editorPanel .editorHeadActionsV181{flex:none}
+#admin #editorPanel .publishCheckButtonV183{background:#edf2f8;color:#203d5d}
+#admin #editorPanel .publishCheckButtonV183:hover{background:#dce6f1}
+#admin #editorStateActionV181.success{background:#13834a;color:white}
+#admin #editorStateActionV181.success:hover{background:#10683c}
+#admin #editorPanel .editorHistoryActionsV184{align-self:center;margin-left:auto;flex:none;gap:4px}
+#admin #editorPanel .editorHistoryActionsV184 .btn{border:none;background:transparent;box-shadow:none;color:#254569;font-size:24px;min-height:42px;padding:5px;width:42px}
+#admin #editorPanel .editorHistoryActionsV184 .btn:disabled,#admin #share200:disabled,#admin #shareFormBtnV192:disabled{opacity:.4;cursor:not-allowed}
+#admin #editorPanel .editorHistoryActionsV184 .btn:enabled:is(:hover,:focus-visible){background:#e2ebf7;color:#174e98}
+@media(max-width:800px){
+ #admin #editorPanel .editorHeadV181{flex-direction:column;align-items:stretch}
+ #admin #editorPanel .editorHeadActionsV181 .btn{flex:1}
+ #admin #editorPanel .editorToolbarV181{gap:6px}
+}
