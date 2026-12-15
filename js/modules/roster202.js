@@ -26,15 +26,14 @@ window.Roster202=(()=>{
     return 'p'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
   }
   function comboMarkup(){
-    return '<div class="combo202"><label for="query202">員編／姓名</label><input type="text" id="query202" role="combobox" aria-controls="options202" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="請先選擇部門" disabled><div id="options202" role="listbox" hidden></div><select id="identityMember" hidden disabled aria-label="已選人員"></select></div>';
+    return '<label>員編／姓名<select id="identityMember" required disabled><option value="">請先選擇部門</option></select></label>';
   }
   async function choices(dep){
-    const f=activeForm(),select=$('identityMember'),input=$('query202'),list=$('options202');
-    if(!select||!input)return;
-    const run=input.run=(input.run||0)+1;
-    select.innerHTML='<option value="">請選擇人員</option>';select.disabled=true;
-    input.value='';input.disabled=true;input.placeholder=dep?'名單載入中…':'請先選擇部門';
-    list.hidden=true;input.setAttribute('aria-expanded','false');
+    const f=activeForm(),select=$('identityMember');
+    if(!select)return;
+    const run=select.run=(select.run||0)+1;
+    select.innerHTML='<option value="">'+(dep?'名單載入中…':'請先選擇部門')+'</option>';
+    select.disabled=true;
     if(!dep)return;
     let rows;
     if(special(f)){
@@ -42,49 +41,17 @@ window.Roster202=(()=>{
         const data=(await doc('universalDirectories',f.id).get({source:'server'})).data();
         if(!data||data.rev!==f.privateRev)throw Error();
         rows=data.rows;
-      }catch{if(input.run===run)input.placeholder='無法載入，請重新整理';return}
+      }catch{if(select.run===run)select.innerHTML='<option value="">無法載入，請重新整理</option>';return}
     }else rows=targetMembersForForm(f);
-    if(input.run!==run||activeFormId!==f.id)return;
+    if(select.run!==run||activeFormId!==f.id)return;
     rows=rows.filter(v=>v.active!==false&&memberDepartmentName(v)===dep);
     const label=v=>[memberEmployeeNo(v),v.name].filter(Boolean).join('　');
+    select.innerHTML='<option value="">'+(rows.length?'請選擇人員':'查無符合人員')+'</option>';
     rows.forEach(v=>{const item=new Option(label(v),v.id);item.profile={name:v.name,employeeNo:memberEmployeeNo(v)};select.add(item)});
-    select.disabled=false;input.disabled=false;input.placeholder='下拉選擇或輸入員編、姓名';
-    let visible=[],idx=-1;
-    const close=()=>{list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')};
-    function choose(row){
-      select.value=row.id;input.value=label(row);close();
-      select.dispatchEvent(new Event('change',{bubbles:true}));
-    }
-    function display(term=''){
-      idx=-1;input.removeAttribute('aria-activedescendant');
-      visible=rows.filter(v=>tidy(label(v)).toLowerCase().includes(tidy(term).toLowerCase()));
-      list.replaceChildren();
-      visible.forEach((v,i)=>{
-        const item=document.createElement('div');item.role='option';item.id='opt202-'+i;item.textContent=label(v);
-        item.onmousedown=ev=>ev.preventDefault();item.ontouchend=ev=>{if(!item.moved){ev.preventDefault();choose(v)}item.moved=false};item.ontouchmove=()=>item.moved=true;item.onclick=()=>choose(v);list.append(item);
-      });
-      if(!visible.length)list.textContent='查無符合人員';
-      list.hidden=false;input.setAttribute('aria-expanded','true');
-    }
-    input.onfocus=()=>{input.select();display(select.value?'':input.value);if(window.innerWidth<=760)requestAnimationFrame(()=>{input.closest('.combo202')?.scrollIntoView({behavior:'smooth',block:'start'})})};
-    input.onclick=()=>{if(list.hidden)display(select.value?'':input.value)};
-    input.oninput=()=>{select.value='';display(input.value)};
-    input.onblur=()=>{if(!select.value&&input.value&&visible.length===1&&[visible[0].name,memberEmployeeNo(visible[0]),label(visible[0])].some(v=>tidy(v).toLowerCase()===tidy(input.value).toLowerCase()))choose(visible[0]);close()};
-    input.onkeydown=ev=>{
-      if(ev.isComposing)return;
-      if(ev.key==='Escape')close();
-      if(ev.key==='Enter'){ev.preventDefault();if(!list.hidden&&(idx>=0||visible.length===1))choose(visible[Math.max(idx,0)])}
-      if(['ArrowDown','ArrowUp'].includes(ev.key)){
-        ev.preventDefault();if(list.hidden)display();if(!visible.length)return;
-        idx=(idx+(ev.key==='ArrowDown'?1:-1)+visible.length)%visible.length;
-        Array.from(list.children).forEach((item,i)=>item.setAttribute('aria-selected',String(i===idx)));
-        input.setAttribute('aria-activedescendant',list.children[idx].id);list.children[idx].scrollIntoView({block:'nearest'});
-      }
-    };
-    queueMicrotask(()=>{if(select.value)input.value=select.selectedOptions[0].textContent});
+    select.disabled=!rows.length;
   }
   function selected(){
-    const el=$('identityMember'),input=$('query202');
+    const el=$('identityMember');
     if(!el?.value)return null;
     const row=el.selectedOptions[0];
     return {id:row.value,department:$('identityDepartment').value,...row.profile};
@@ -150,7 +117,7 @@ window.Roster202=(()=>{
     const area=$('formMembersBody');
     if(!valid(f)){area.textContent='專屬名單尚未載入，請重新整理。';return}
     if(draft?.id!==f.id)draft={id:f.id,page:1,directory:!!f.directory202,rows:state.rows.slice()};
-    area.innerHTML='<div id="workspace202"><div class="bar202"><strong>問卷專屬名單</strong>'+button('下載範本','template')+button('新增人員','add')+button('匯入 Excel','import','primary')+'<input type="file" id="file202" accept=".xlsx,.xls" hidden></div><p>僅用於這份問卷。重新匯入會取代預覽內容，按儲存後才生效。已填者的部門、員編和姓名會保留。</p><label class="consent202"><input id="directory202" type="checkbox" '+(draft.directory?'checked':'')+'> 開放依部門下拉搜尋員編與姓名</label><p>開啟後，持有連結者可查閱本次名單的部門、員編及姓名。Email 不公開。關閉時由同仁自行輸入。</p><div id="stats202" class="stats202"></div><div role="alert" id="error202"></div><div class="bar202"><input type="search" id="search202" aria-label="搜尋名單" placeholder="搜尋部門、員編或姓名" autocomplete="off"><select id="dep202" aria-label="篩選部門"><option value="">全部部門</option>'+depts(draft.rows).map(d=>'<option>'+esc(d)+'</option>').join('')+'</select></div><div id="list202"></div><div class="bar202">'+button('還原名單','reset')+'<button id="apply202" class="btn primary" data-op="save">儲存專屬名單</button></div></div>';
+    area.innerHTML='<div id="workspace202"><div class="bar202"><strong>問卷專屬名單</strong>'+button('下載範本','template')+button('新增人員','add')+button('匯入 Excel','import','primary')+'<input type="file" id="file202" accept=".xlsx,.xls" hidden></div><p>僅用於這份問卷。重新匯入會取代預覽內容，按儲存後才生效。已填者的部門、員編和姓名會保留。</p><label class="consent202"><input id="directory202" type="checkbox" '+(draft.directory?'checked':'')+'> 開放依部門下拉選擇員編與姓名</label><p>開啟後，持有連結者可查閱本次名單的部門、員編及姓名。Email 不公開。關閉時由同仁自行輸入。</p><div id="stats202" class="stats202"></div><div role="alert" id="error202"></div><div class="bar202"><input type="search" id="search202" aria-label="搜尋名單" placeholder="搜尋部門、員編或姓名" autocomplete="off"><select id="dep202" aria-label="篩選部門"><option value="">全部部門</option>'+depts(draft.rows).map(d=>'<option>'+esc(d)+'</option>').join('')+'</select></div><div id="list202"></div><div class="bar202">'+button('還原名單','reset')+'<button id="apply202" class="btn primary" data-op="save">儲存專屬名單</button></div></div>';
     $('directory202').onchange=ev=>{draft.directory=ev.target.checked;draft.dirty=true;preview()};
     $('search202').oninput=$('dep202').onchange=()=>{draft.page=1;preview()};
     $('file202').onchange=async ev=>{

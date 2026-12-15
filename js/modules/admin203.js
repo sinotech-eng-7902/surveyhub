@@ -92,10 +92,6 @@ window.Admin203=(()=>{
    const mode=id==='editorPanel'&&(typeof editMode!=='undefined'&&editMode==='new'?'new':'edit');
    if(mode){if(root.dataset.editorMode!==mode)root.dataset.editorMode=mode}
    else if(root.dataset.editorMode)delete root.dataset.editorMode;
-   if(id==='editorPanel'&&!root.querySelector('.topNav .nav.active')){
-     const formsNav=[...root.querySelectorAll('.topNav .nav')].find(n=>(n.getAttribute('onclick')||'').includes("'formsPanel'"));
-     if(formsNav)formsNav.classList.add('active');
-   }
    const memberActions=$('membersPanel')?.querySelector('.sectionHead>.buttonRow');
    if(memberActions&&!memberActions.dataset.compactReady){
      memberActions.dataset.compactReady='1';

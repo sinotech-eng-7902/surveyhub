@@ -233,23 +233,6 @@
 }
 #top200:hover{opacity:1}
 
-/* 2. Active top navigation indicator (desktop & mobile) */
-.adminShell .topNavLinks>.nav.active,
-.adminShell .topNavLinks>.nav.active:not(:hover):not(:focus-visible),
-.adminShell .topNavGroup:has(.nav.active)>summary,
-.adminShell .topNavGroup:has(.nav.active):not([open])>summary:not(:hover):not(:focus-visible){
- background:var(--ui-primary-soft);
- color:var(--ui-primary-ink);
- font-weight:700;
- box-shadow:inset 0 -2px 0 var(--ui-primary);
-}
-.adminShell .topNavMenu .nav.active,
-.adminShell .topNavMenu .nav.active:not(:hover):not(:focus-visible){
- background:var(--ui-primary-soft);
- color:var(--ui-primary-ink);
- font-weight:700;
-}
-
 /* 3. Hide global survey switcher on non-survey views and new-form creation */
 #admin:is([data-active-panel="membersPanel"],[data-active-panel="review201"],[data-active-panel="trashPanel"]) .adminHead .adminTools,
 #admin[data-active-panel="editorPanel"][data-editor-mode="new"] .adminHead .adminTools{
