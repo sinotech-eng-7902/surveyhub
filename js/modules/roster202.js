@@ -26,7 +26,7 @@ window.Roster202=(()=>{
     return 'p'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
   }
   function comboMarkup(){
-    return '<div class="combo202"><label for="query202">員編／姓名</label><input id="query202" role="combobox" aria-controls="options202" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="請先選擇部門" disabled><div id="options202" role="listbox" hidden></div><select id="identityMember" hidden disabled aria-label="已選人員"></select></div>';
+    return '<div class="combo202"><label for="query202">員編／姓名</label><input type="text" id="query202" role="combobox" aria-controls="options202" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="請先選擇部門" disabled><div id="options202" role="listbox" hidden></div><select id="identityMember" hidden disabled aria-label="已選人員"></select></div>';
   }
   async function choices(dep){
     const f=activeForm(),select=$('identityMember'),input=$('query202'),list=$('options202');
@@ -91,7 +91,7 @@ window.Roster202=(()=>{
   }
   function identity(f){
     if(f.directory202)return '<section class="questionCard identityCard"><label class="title">填寫者資料 <span class="required">*</span></label><div class="identityGrid"><label>部門<select required id="identityDepartment" onchange="updateIdentityMembers(this.value)"><option value="">請選擇部門</option>'+(f.targetDepartments||[]).map(d=>'<option>'+esc(d)+'</option>').join('')+'</select></label>'+comboMarkup()+'</div></section>';
-    return '<section class="questionCard identityCard"><label class="title">填寫者資料 <span class="required">*</span></label><div class="identityGrid"><label>部門<select required id="identityDepartment"><option value="">請選擇部門</option>'+ (f.targetDepartments||[]).map(d=>'<option>'+esc(d)+'</option>').join('')+'</select></label><label>員編<input required id="no202" autocomplete="off" maxlength="48" placeholder="保留開頭的 0"></label><label>姓名<input required id="person202" autocomplete="off" maxlength="64"></label></div></section>';
+    return '<section class="questionCard identityCard"><label class="title">填寫者資料 <span class="required">*</span></label><div class="identityGrid"><label>部門<select required id="identityDepartment"><option value="">請選擇部門</option>'+ (f.targetDepartments||[]).map(d=>'<option>'+esc(d)+'</option>').join('')+'</select></label><label>員編<input type="text" required id="no202" autocomplete="off" maxlength="48" placeholder="保留開頭的 0"></label><label>姓名<input type="text" required id="person202" autocomplete="off" maxlength="64"></label></div></section>';
   }
   async function identify(f){
     if(f.directory202)return selected();

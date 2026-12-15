@@ -346,13 +346,77 @@
  padding-bottom:max(12px,env(safe-area-inset-bottom));
 }
 
-/* 9. Front-end respondent touch ergonomics & mobile combo scroll margin */
+/* 9. Front-end respondent touch ergonomics, identity alignment & stepper fix */
 .frontShell .ratingStar{
  width:44px;
  height:44px;
  font-size:30px;
 }
 .combo202{scroll-margin-top:16px}
+.frontShell .identityGrid{
+ align-items:start!important;
+}
+.frontShell .identityGrid>label,
+.frontShell .identityGrid>.combo202{
+ display:grid;
+ gap:7px;
+ margin:0;
+ min-width:0;
+}
+.frontShell .identityGrid>.combo202>label{
+ display:block;
+ margin:0;
+ font-weight:900;
+ line-height:1.65;
+}
+.frontShell .identityGrid input,
+.frontShell .identityGrid select{
+ margin-top:0!important;
+ width:100%;
+ height:52px;
+ min-height:52px;
+ padding:10px 14px;
+ border:1px solid #ccd9dd;
+ border-radius:10px;
+ background:#fff;
+ color:var(--front-text,#183044);
+ font-weight:400;
+ box-sizing:border-box;
+}
+.frontShell .identityGrid .combo202 input{
+ padding-right:38px;
+}
+.frontShell .identityGrid input:disabled,
+.frontShell .identityGrid select:disabled{
+ background:#f4f7fa;
+ color:#7a8ea3;
+ border-color:#d7e2ec;
+ opacity:1;
+ cursor:not-allowed;
+}
+.frontShell .combo202:after{
+ bottom:23px;
+ right:16px;
+ width:7px;
+ height:7px;
+ border-color:#4b627a;
+}
+/* Fix section stepper labels crushed to 8px by .frontSectionProgressV182 b */
+.frontSectionProgressV182 .frontSectionStepsV187 li b{
+ height:auto!important;
+ flex:none!important;
+ border-radius:0!important;
+ background:transparent!important;
+ line-height:1.45;
+ padding:0 4px;
+ max-width:min(160px,100%);
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.frontSectionProgressV182>div>b i{
+ background:linear-gradient(90deg,var(--front-accent,#245f9e),color-mix(in srgb,var(--front-accent,#245f9e) 68%,#42bba7));
+}
 
 @media(max-width:980px){
  /* Keep mobile outline title visible when collapsed so users can tap to expand */
@@ -407,6 +471,18 @@
 }
 
 @media(max-width:760px){
+ /* Keep front-end mobile header pills side-by-side & bottom action bar full-width when single button */
+ .frontHeader .frontActions{
+  flex-direction:row!important;
+  align-items:center!important;
+  flex-wrap:wrap;
+  gap:8px;
+ }
+ .frontMobileActionsV187{
+  grid-template-columns:none!important;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+ }
  /* Compact editor tab + undo/redo into a single horizontal toolbar row on mobile */
  #admin #editorPanel .editorToolbarV181{
   flex-direction:row!important;
