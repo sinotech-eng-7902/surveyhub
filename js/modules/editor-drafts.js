@@ -16,7 +16,7 @@
   }
   function ensureEditorUtilitiesV184(){
     var actions=document.querySelector('.editorToolbarV181');if(actions&&!$('undoEditorV184'))actions.insertAdjacentHTML('beforeend','<div class="editorHistoryActionsV184"><button id="undoEditorV184" type="button" class="btn" onclick="undoEditorV184()" aria-label="復原" title="復原" disabled>↶</button><button id="redoEditorV184" type="button" class="btn" onclick="redoEditorV184()" aria-label="重做" title="重做" disabled>↷</button></div>');
-    var pane=$('editorPaneContentV181');if(pane&&!$('editorOutlineV184'))pane.insertAdjacentHTML('afterbegin','<aside id="editorOutlineV184" class="editorOutlineV184"><div><strong>問卷大綱</strong><button type="button" onclick="toggleEditorOutlineV184()" aria-label="收合大綱">‹</button></div><nav id="editorOutlineListV184" aria-label="題目大綱"></nav></aside>');
+    var pane=$('editorPaneContentV181');if(pane&&!$('editorOutlineV184')){pane.insertAdjacentHTML('afterbegin','<aside id="editorOutlineV184" class="editorOutlineV184"><div onclick="toggleEditorOutlineV184()" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleEditorOutlineV184()}"><strong>問卷大綱</strong><button type="button" onclick="event.stopPropagation();toggleEditorOutlineV184()" aria-label="收合大綱">‹</button></div><nav id="editorOutlineListV184" aria-label="題目大綱"></nav></aside>');if(window.matchMedia('(max-width: 980px)').matches)document.querySelector('.editorCardV181')?.classList.add('outlineCollapsedV184')}
   }
   function updateHistoryButtonsV184(){var u=$('undoEditorV184'),r=$('redoEditorV184');if(u)u.disabled=historyIndexV184<=0;if(r)r.disabled=historyIndexV184>=historyV184.length-1}
   function captureHistoryV184(force){
@@ -48,7 +48,7 @@
 
   function offerDraftRecoveryV184(){
     clearTimeout(historyTimerV184);clearTimeout(autosaveTimerV184);
-    setSaveStatusV184('');ensureEditorUtilitiesV184();historyV184=[];historyIndexV184=-1;captureHistoryV184(true);var raw=localStorage.getItem(draftKeyV184());if(!raw)return;
+    setSaveStatusV184('');ensureEditorUtilitiesV184();if(window.matchMedia('(max-width: 980px)').matches)document.querySelector('.editorCardV181')?.classList.add('outlineCollapsedV184');historyV184=[];historyIndexV184=-1;captureHistoryV184(true);var raw=localStorage.getItem(draftKeyV184());if(!raw)return;
     try{var draft=JSON.parse(raw);if(!draft||snapshotSignatureV184(draft)===snapshotSignatureV184(editorSnapshotV184()))return;var existing=$('editorDraftRecoveryV184');if(existing)existing.remove();var pane=$('editorPaneContentV181');pane.insertAdjacentHTML('afterbegin','<div id="editorDraftRecoveryV184" class="editorDraftRecoveryV184"><div><strong>發現未儲存草稿</strong><span>暫存於 '+esc(new Date(draft.savedAt).toLocaleString('zh-TW'))+'</span></div><div><button class="btn" type="button" onclick="discardDraftV184()">捨棄</button><button class="btn primary" type="button" onclick="restoreDraftV184()">復原草稿</button></div></div>');window.__pendingDraftV184=draft}catch(e){localStorage.removeItem(draftKeyV184())}
   }
   window.restoreDraftV184=function(){if(window.__pendingDraftV184){applySnapshotV184(window.__pendingDraftV184);captureHistoryV184(true)}$('editorDraftRecoveryV184')?.remove();window.__pendingDraftV184=null};
@@ -61,6 +61,8 @@
     initTimer=setTimeout(()=>{if($('editorPanel').classList.contains('active'))offerDraftRecoveryV184()},0);
   };
   var baseSaveFormV184=saveForm;saveForm=async function(){await baseSaveFormV184();if(!formDirty){clearTimeout(autosaveTimerV184);localStorage.removeItem(draftKeyV184());setSaveStatusV184('已儲存','saved')}};
+  var outlineMqV206=window.matchMedia('(max-width: 980px)');
+  if(outlineMqV206.addEventListener)outlineMqV206.addEventListener('change',function(ev){var card=document.querySelector('.editorCardV181');if(card)card.classList.toggle('outlineCollapsedV184',ev.matches)});
   document.documentElement.setAttribute('data-product-version','1.84');
   setTimeout(ensureEditorUtilitiesV184,0);
 })();

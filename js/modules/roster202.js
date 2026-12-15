@@ -66,7 +66,7 @@ window.Roster202=(()=>{
       if(!visible.length)list.textContent='查無符合人員';
       list.hidden=false;input.setAttribute('aria-expanded','true');
     }
-    input.onfocus=()=>{input.select();display(select.value?'':input.value)};
+    input.onfocus=()=>{input.select();display(select.value?'':input.value);if(window.innerWidth<=760)requestAnimationFrame(()=>{input.closest('.combo202')?.scrollIntoView({behavior:'smooth',block:'start'})})};
     input.onclick=()=>{if(list.hidden)display(select.value?'':input.value)};
     input.oninput=()=>{select.value='';display(input.value)};
     input.onblur=()=>{if(!select.value&&input.value&&visible.length===1&&[visible[0].name,memberEmployeeNo(visible[0]),label(visible[0])].some(v=>tidy(v).toLowerCase()===tidy(input.value).toLowerCase()))choose(visible[0]);close()};

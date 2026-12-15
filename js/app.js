@@ -571,6 +571,7 @@ function syncShare205(){
   const saved=editMode==='edit'&&!!editingId;
   $('share200').disabled=editing?!saved:!activeForm();
   $('shareFormBtnV192').disabled=!saved;
+  window.Admin203?.syncUiState?.();
 }
 function resetEditorViewV181(){window.initEditorHistory205?.();syncShare205();$('editorAutosaveStatusV184').hidden=true;setEditorTabV181('content');var attachments=$('editorAttachmentsV181');if(attachments)attachments.open=false;renderEditorStateV181()}
 function startNewForm(){resetPendingImages();resetReferenceFilesV156([]);setDescriptionEditorV156({});formDirty=false;editMode='new';editingId='';draftQuestions=[];$('editorHeading').textContent='新增問卷';$('saveFormBtn').textContent='建立問卷';$('formTitle').value='';$('formStartTime').value='';$('formDeadline').value='';$('formState').value='draft';$('formImageUrl').value='';setHeaderImageSourceMode('upload');previewHeaderImage();$('identityMode').value='member';renderThemeChoices('appleWhite');renderTargetDepartments([]);renderQuestionEditor();resetEditorViewV181()}

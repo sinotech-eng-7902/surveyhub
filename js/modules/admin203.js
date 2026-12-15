@@ -84,11 +84,40 @@ window.Admin203=(()=>{
      }
    }
  }
+ function syncUiState(){
+   const root=$('admin');if(!root)return;
+   const active=root.querySelector('.panel.active');
+   const id=active?.id||'';
+   if(root.dataset.activePanel!==id)root.dataset.activePanel=id;
+   const mode=id==='editorPanel'&&(typeof editMode!=='undefined'&&editMode==='new'?'new':'edit');
+   if(mode){if(root.dataset.editorMode!==mode)root.dataset.editorMode=mode}
+   else if(root.dataset.editorMode)delete root.dataset.editorMode;
+   if(id==='editorPanel'&&!root.querySelector('.topNav .nav.active')){
+     const formsNav=[...root.querySelectorAll('.topNav .nav')].find(n=>(n.getAttribute('onclick')||'').includes("'formsPanel'"));
+     if(formsNav)formsNav.classList.add('active');
+   }
+   const memberActions=$('membersPanel')?.querySelector('.sectionHead>.buttonRow');
+   if(memberActions&&!memberActions.dataset.compactReady){
+     memberActions.dataset.compactReady='1';
+     const secondary=[...memberActions.querySelectorAll(':scope>button.btn:not(.primary)')];
+     if(secondary.length){
+       const menu=document.createElement('details');menu.className='mobileActionsMenu206';
+       menu.innerHTML='<summary class="btn">匯入／匯出</summary><div class="mobileActionsDrop206"></div>';
+       const drop=menu.lastElementChild;
+       secondary.forEach(btn=>{btn.addEventListener('click',()=>{menu.open=false});drop.append(btn)});
+       memberActions.prepend(menu);
+     }
+   }
+ }
+ document.addEventListener('click',e=>{
+   document.querySelectorAll('details.mobileActionsMenu206[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});
+ });
  let pending=false;
  const observer=new MutationObserver(()=>{
-   if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;rowLabels()});
+   if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;rowLabels();syncUiState()});
  });
  observer.observe($('admin'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+ syncUiState();
 
- return {departments,memberMatches,grants,granted,mail,rowLabels};
+ return {departments,memberMatches,grants,granted,mail,rowLabels,syncUiState};
 })();
