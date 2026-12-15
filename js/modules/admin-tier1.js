@@ -141,8 +141,11 @@
     bell.title = '通知紀錄';
     bell.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span id="notificationBadgeV206" class="notificationBadgeV206" hidden>0</span>';
     bell.onclick = ev => { ev.stopPropagation(); toggleNotificationBellV206(); };
+    const wrap = document.createElement('span');
+    wrap.className = 'topRealtimeToolsV206';
+    wrap.appendChild(bell);
     const anchor = userArea.querySelector('.topUserIcon') || userArea.firstChild;
-    userArea.insertBefore(bell, anchor);
+    userArea.insertBefore(wrap, anchor);
 
     const panel = document.createElement('aside');
     panel.id = 'notificationPanelV206';
