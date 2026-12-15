@@ -248,6 +248,10 @@ window.Roster202=(()=>{
       el.role='button';el.tabIndex=0;el.title='查看'+names[i]+'填寫進度';
       el.onclick=()=>track(names[i]);el.onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();el.click()}};
     });
+  }
+  function optionStats(f,progress){
+    const box=$('resultAnalysis');
+    if(!progress||!box||f.privateRoster&&!valid(f))return;
     const questions=normalizeQuestions(f.questions||[]).filter(q=>Array.isArray(q.options)&&q.options.length&&['radio','select','single','dropdown','choice','checkbox','multiple','multi'].includes(q.type));
     if(!questions.length)return;
     const card=document.createElement('div');card.className='summary202';
@@ -268,9 +272,8 @@ window.Roster202=(()=>{
         };
         area.append(btn);
       }
-      const miss=document.createElement('button');miss.className='pick202 pending202';miss.innerHTML='<span>尚未填寫</span><b>'+progress.missing.length+' 人</b>';miss.onclick=()=>track('');area.append(miss);
     };
     pick.onchange=update;box.append(card);update();
   }
-  return {comboMarkup,choices,people,fetchList,editor,arrange,identity,identify,dashboard,parse,issues,idFor,clear(){state=draft=null}};
+  return {comboMarkup,choices,people,fetchList,editor,arrange,identity,identify,dashboard,optionStats,parse,issues,idFor,clear(){state=draft=null}};
 })();

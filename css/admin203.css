@@ -133,3 +133,55 @@
  #notificationCenterMaskV194 .mailInfoRowV195>td:last-child{grid-column:1/-1;border-top:none!important;padding:0 10px 10px!important;text-align:left!important}
  #notificationCenterMaskV194 .notificationPreviewBodyV194{max-height:none;padding:7px}
 }
+
+/* v2.04 */
+#admin .formMemberToolsV140{grid-template-columns:minmax(135px,195px) minmax(175px,1fr) repeat(4,max-content);gap:10px}
+#admin .formMemberToolsV140 .btn,#admin #review201 .btn{width:auto;min-width:0;min-height:44px;padding:10px 14px;white-space:nowrap}
+#admin .formMemberToolsV140 .btn{height:46px;font-size:14px}
+#admin .formMemberToolsV140 label{min-width:0}
+#admin .logHead204,#admin .logHead204>div:last-child,#admin .logFoot204{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#admin .logHead204 p,#admin .logFoot204{color:#536985;font-size:14px;margin:8px 0 0}
+#admin .logTools204{display:grid;grid-template-columns:180px minmax(0,1fr) 190px;gap:12px;align-items:center;margin:22px 0 16px}
+#admin .logTools204 :is(select,input,.find203){width:100%;height:46px;min-width:0;margin:0}
+#admin .logTools204 input[type=date]{padding:0 12px}
+#admin #entries201{border:1px solid #dce5ef;border-radius:12px;overflow:hidden}
+#admin #entries201 .logs204{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;margin:0}
+#admin .logs204 :is(td,th){padding:14px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;line-height:1.55;border-bottom:1px solid #e1e9f2}
+#admin .logs204 th{color:#405775;background:#f3f7fb;font-size:14px}
+#admin .logs204 tr:last-child td{border-bottom:0}
+#admin .logs204 th:nth-child(1){width:19%}
+#admin .logs204 th:nth-child(4){width:14%}
+#admin .logs204 th:nth-child(5){width:32%}
+#admin .logs204 small{display:block;margin-top:3px}
+#admin #entries201 .logs204 strong{margin:0;padding:2px 9px}
+#admin #entries201 .leave204{background:#eef1f6;color:#475569}
+#admin #entries201 summary{margin:0 0 6px}
+#admin .logFoot204{margin-top:16px}
+#admin .legacy204{margin:18px 4px;font-size:14px}
+@media(max-width:1160px){
+ #admin .formMemberToolsV140{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #admin .formMemberToolsV140 label{grid-column:span 2}
+}
+@media(max-width:800px){
+ #admin .logTools204,#admin .formMemberToolsV140{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #admin .logTools204 .find203{grid-row:2;grid-column:1/-1}
+ #admin .logTools204 input[type=date]{font-size:14px;padding:0 3px}
+ #admin .logHead204>div:last-child{width:100%;justify-content:start;gap:6px}
+ #admin #review201 .btn,#admin .formMemberToolsV140 .btn{padding:8px 5px;font-size:13px;flex:auto}
+ #admin #entries201 .logs204,#admin .logs204 tbody{display:block}
+ #admin .logs204 thead{display:none}
+ #admin .logs204 tr{display:block;padding:10px 12px;border-bottom:1px solid #dae5ef}
+ #admin .logs204 td{display:grid;grid-template-columns:78px minmax(0,1fr);padding:5px 0;border:none;font-size:14px}
+ #admin .logs204 td:before{content:attr(data-caption);color:#526884}
+ #admin .logs204 td>*{grid-column:2;justify-self:start}
+ #admin .logs204 td details{grid-column:1/-1;margin-top:5px;width:100%}
+ #admin .logs204 .compare201>*{padding:6px}
+}
+
+#admin .logHead204 h2{margin:0}
+#admin #entries201 .compare201{grid-template-columns:min(40%,6.25em) 1fr 1fr}
+#admin #entries201 .compare201>*{padding:6px;font-size:14px}
+@media(max-width:800px){#admin #entries201 .compare201>*{font-size:13px}}
+
+#admin #formPaginationV192[hidden]{display:none!important}
+#admin #formsPanel .surveyTabs{margin:0 0 14px}

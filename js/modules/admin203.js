@@ -47,18 +47,6 @@ window.Admin203=(()=>{
    const role=$('grantRole203')?.value;
    return !role||(role==='off'?m.enabled===false:m.role===role);
  }
- function logs(){
-   const box=$('entries201');if(!box)return;
-   const filter=search(box,'搜尋已載入的紀錄',update);
-   const status=document.createElement('p');status.className='logResult203';status.role='status';box.before(status);
-   function update(){
-     const term=clean(filter.value);let count=0;
-     for(const item of box.children){item.hidden=!clean(item.textContent).includes(term);if(!item.hidden)count++}
-     status.textContent=term?'符合 '+count+' 筆，共載入 '+box.children.length+' 筆':'';
-   }
-   new MutationObserver(update).observe(box,{childList:true});
-   $('kind201').addEventListener('change',()=>{filter.value='';update()});
- }
  function mail(){
    const box=$('notificationRecipientsV194');if(!box)return;
    if(!box.dataset.enhanced){
@@ -101,6 +89,6 @@ window.Admin203=(()=>{
    if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;rowLabels()});
  });
  observer.observe($('admin'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
- logs();
+
  return {departments,memberMatches,grants,granted,mail,rowLabels};
 })();

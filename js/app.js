@@ -1113,6 +1113,7 @@ function renderResults(){
   $('resultCaption').textContent=f?f.title+'：共 '+responses.length+' 份回覆'+(progress?'；應填 '+progress.expected.length+' 人，未填 '+progress.missing.length+' 人':''):'請先選擇問卷。';
   if(!f){$('resultAnalysis').innerHTML='';$('resultQuestionViewV170').innerHTML='';$('resultIndividualNavigatorV170').innerHTML='';resultsTable.innerHTML='';updateResultViewVisibilityV170();return}
   $('resultAnalysis').innerHTML=renderAnalysis(f);
+  Roster202.optionStats(f,progress);
   renderQuestionViewV170(f);
   ensureResultDetailTools(f);
   var qs=normalizeQuestions(f.questions||[]).filter(function(q){return q.type!=='image'}),identityHeaders=formUsesMemberDatabaseV141(f)?['部門','姓名','員工編號']:[],manage=canManageForm(f.id)&&effectiveState(f)==='open',allList=filteredResultResponses(f),pageCount=Math.max(1,Math.ceil(allList.length/resultDetailPageSizeV192));resultDetailPageV192=Math.min(resultDetailPageV192,pageCount);var list=allList.slice((resultDetailPageV192-1)*resultDetailPageSizeV192,resultDetailPageV192*resultDetailPageSizeV192);

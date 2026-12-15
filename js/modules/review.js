@@ -59,7 +59,7 @@ window.Review201=(()=>{
   }
   let serial=0,cursor=null;
   function reset(){
-    session='';serial++;cursor=null;
+    session='';serial++;cursor=null;records=[];visible=[];$('search204').value=$('date204').value=$('message201').textContent='';$('export204').disabled=true;
     try{sessionStorage.removeItem('questionnaire.active')}catch{}
     $('entries201').replaceChildren();
     if($('review201').classList.contains('active')){$('review201').classList.remove('active');$('dashboardPanel').classList.add('active');$('panelTitle').textContent='儀表板'}
@@ -74,25 +74,58 @@ window.Review201=(()=>{
     return '<details><summary>異動明細（'+rows.length+' 項）</summary><div class="compare201"><b>欄位</b><b>異動前</b><b>異動後</b>'+
       rows.map(([k,name])=>'<b>'+name+'</b><span>'+esc(display(k,item.before?.[k]))+'</span><span>'+esc(display(k,item.after?.[k]))+'</span>').join('')+'</div></details>';
   }
+  let records=[],visible=[],loading=false;
+  function filterRows(){
+    const term=$('search204').value.trim().toLowerCase(),login=$('kind201').value==='login';
+    visible=records.filter(row=>[row.when,row.name,row.email,row.title,row.action,row.changes].join(' ').toLowerCase().includes(term));
+    const headers=login?['時間','帳號／姓名','動作']:['時間','操作者','問卷／對象','功能／動作','異動內容'];
+    const body=visible.map(({when,name,email,title,action,html})=>{
+      const cells=[esc(when),'<b>'+esc(name||email||'—')+'</b>'+(name&&email&&name!==email?'<small>'+esc(email)+'</small>':'')];
+      if(!login)cells.push(esc(title||'—'));
+      cells.push('<strong class="'+(action==='登出'?'leave204':'')+'">'+esc(action||'—')+'</strong>');
+      if(!login)cells.push(html||'—');
+      return '<tr>'+cells.map((c,i)=>'<td data-caption="'+headers[i]+'">'+c+'</td>').join('')+'</tr>';
+    }).join('');
+    $('entries201').innerHTML='<table class="logs204"><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+    $('export204').disabled=!visible.length||loading;
+    $('message201').textContent=loading?'讀取中…':!records.length?'尚無紀錄':(term?'符合 '+visible.length+' 筆，':'')+'已載入 '+records.length+' 筆';
+  }
+  function exportRows(){
+    if(!isSystemAdmin||!visible.length||loading)return;
+    const rows=visible.map(({when,name,email,action,title,changes})=>{
+      const row={時間:when,姓名:name,帳號:email,動作:action};
+      if($('kind201').value==='audit')Object.assign(row,{'問卷／對象':title,異動內容:changes});
+      return row;
+    });
+    const book=XLSX.utils.book_new(),sheet=XLSX.utils.json_to_sheet(rows);
+    sheet['!cols']=[23,16,32,18,32,60].map(wch=>({wch}));
+    XLSX.utils.book_append_sheet(book,sheet,'系統紀錄');XLSX.writeFile(book,$('kind201').selectedOptions[0].text+'.xlsx');
+  }
   async function historyPage(more=false){
     if(!isSystemAdmin)return;
-    const token=++serial,box=$('entries201'),type=$('kind201').value;
-    if(!more){cursor=null;box.replaceChildren()}
-    $('more201').hidden=true;$('message201').textContent='讀取中…';
+    const token=++serial,type=$('kind201').value,day=$('date204').value;
+    if(!more){cursor=null;records=[]}
+    $('more201').hidden=true;loading=true;filterRows();
     try{
-      let query=col(type==='login'?'universalLoginLogs':'universalAuditLogs').orderBy('at','desc');
+      let query=col(type==='login'?'universalLoginLogs':'universalAuditLogs');
+      if(day){
+        const start=new Date(day+'T00:00:00+08:00');
+        query=query.where('at','>=',start).where('at','<',new Date(+start+86400000));
+      }
+      query=query.orderBy('at','desc');
       if(cursor)query=query.startAfter(cursor);
       const page=await query.limit(31).get();
       if(token!==serial||!isSystemAdmin)return;
       for(const d of page.docs.slice(0,30)){
         const item=d.data();
-        const when=item.at?.toDate?.().toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'})||'';
-        box.insertAdjacentHTML('beforeend','<article><small>'+esc(when)+'　'+esc(item.name||item.email||'')+'</small><div><strong>'+esc(item.action)+'</strong>　'+esc(item.title||'')+'</div>'+details(item)+'</article>');
+        const when=item.at?.toDate?.().toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'})||'—';
+        const changes=Object.entries(labels).filter(([k])=>item.before?.[k]!==item.after?.[k]).map(([k,label])=>label+'：'+display(k,item.before?.[k])+' → '+display(k,item.after?.[k])).join('、');
+        records.push({when,name:item.name||'',email:item.email||'',action:item.action||'',title:item.title||'',changes,html:details(item)});
         cursor=d;
       }
       $('more201').hidden=page.docs.length<=30;
-      $('message201').textContent=box.children.length?'':'尚無紀錄';
-    }catch{if(token===serial)$('message201').textContent='無法讀取紀錄，請確認連線及新版規則。'}
+      loading=false;filterRows();
+    }catch{if(token===serial){loading=false;filterRows();$('more201').hidden=!more;$('message201').textContent='無法讀取紀錄，請重新整理或檢查連線。'}}
   }
   function dateStamp(value){
     if(!value)return null;
@@ -129,5 +162,5 @@ window.Review201=(()=>{
     const fields=(f.questions||[]).filter(q=>JSON.stringify(r.answers?.[q.id])!==JSON.stringify(next.answers?.[q.id])).map(q=>q.title);
     return record('編輯回覆',f.title,{participant:r.memberName},{participant:next.memberName,fields},f.id);
   }
-  return {record,beginDelete,removeForm,login,leave,reset,historyPage,times,migrate,changed};
+  return {record,beginDelete,removeForm,login,leave,reset,historyPage,filterRows,exportRows,times,migrate,changed};
 })();

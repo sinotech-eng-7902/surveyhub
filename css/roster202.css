@@ -20,8 +20,8 @@
 #progress200 .dept200[role=button]:is(:hover,:focus-visible){background:#edf5ff;outline:2px solid #cfdef5}
 .summary202{border-top:1px solid #dce6f3;margin-top:20px;padding-top:18px}
 .picks202{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}
-#progress200 .pick202{position:relative;overflow:hidden;cursor:pointer;overflow-wrap:anywhere;background:#f2faf8;border:1px solid #cde6e3;color:#12655e;transition:box-shadow .18s}
-#progress200 .pick202:hover{box-shadow:0 4px 10px #114e6720}
+#resultAnalysis .pick202{position:relative;overflow:hidden;cursor:pointer;overflow-wrap:anywhere;background:#f2faf8;border:1px solid #cde6e3;color:#12655e;transition:box-shadow .18s}
+#resultAnalysis .pick202:hover{box-shadow:0 4px 10px #114e6720}
 .pick202 i{height:4px;position:absolute;bottom:0;left:0;background:#128277}
 #progress200 .pending202{background:#fff9ef;border-color:#f3e6ce;color:#8d5314}
 .combo202{position:relative;min-width:0}.combo202 input{width:100%;padding-right:34px}

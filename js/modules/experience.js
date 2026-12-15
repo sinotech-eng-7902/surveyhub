@@ -106,7 +106,7 @@ window.SurveyExperience=(()=>{
     const label=inputs.length&&Array.from(inputs).every(x=>x.checked)?'取消全選':'全選';
     if(button.textContent!==label)button.textContent=label;
   }
-  const labels={memberSearch:'搜尋人員',missingSearchV179:'搜尋人員',formSearchV192:'搜尋問卷',formMemberSearch:'搜尋填寫對象',resultSearchInput:'搜尋填寫結果'};
+  const labels={memberSearch:'搜尋人員',missingSearchV179:'搜尋人員',formMemberSearch:'搜尋填寫對象',resultSearchInput:'搜尋填寫結果'};
   function enhance(){
     for(const [id,label] of Object.entries(labels)){
       const input=$(id);if(!input||input.closest('.search200'))continue;
