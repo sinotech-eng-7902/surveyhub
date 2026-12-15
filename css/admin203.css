@@ -2322,13 +2322,17 @@
     }
 
     .frontMain>.frontHeader {
-        gap: 10px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
         margin-bottom: 12px !important;
-        padding: 2px 0 0 !important;
+        padding: 4px 0 2px !important;
     }
 
     .frontHeader img {
-        width: min(198px, 58vw) !important;
+        width: min(182px, 56vw) !important;
+        min-width: 0;
     }
 
     .frontHeader .frontActions {
