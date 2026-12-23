@@ -21,7 +21,7 @@ window.Roster202=(()=>{
   const no=v=>tidy(v).toUpperCase();
   const name=v=>tidy(v).replace(/\s+/g,' ');
   function orderedDepartments(rows,preferred){
-    const remaining=new Set(rows.map(row=>row.department).filter(Boolean));
+    const remaining=new Set(rows.map(memberDepartmentName).filter(Boolean));
     const retained=Array.isArray(preferred)?preferred.filter(department=>remaining.delete(department)):[];
     return [...retained,...remaining];
   }
@@ -283,5 +283,5 @@ window.Roster202=(()=>{
     };
     pick.onchange=update;box.append(card);update();
   }
-  return {comboMarkup,choices,people,fetchList,editor,arrange,identity,identify,dashboard,optionStats,parse,issues,idFor,clear(){state=draft=null}};
+  return {comboMarkup,choices,people,fetchList,editor,arrange,identity,identify,dashboard,optionStats,parse,issues,idFor,orderedDepartments,compareByEmployeeNumber,clear(){state=draft=null}};
 })();

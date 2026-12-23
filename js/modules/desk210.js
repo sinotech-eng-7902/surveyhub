@@ -1,8 +1,8 @@
 window.Desk210=(()=>{
  const defaults={bell:true,days:30,home:'off',published:[],right:false,source:false,tools:false};
- let config={...defaults},mode='',owner='',pending=null,loaded=false,version=0;
+ let config={...defaults},mode='',owner='',pending=null,loaded=false,version=0,readError='';
  function reset(){
-   owner=mode='';version++;loaded=false;pending=null;config={...defaults};
+   owner=mode='';version++;loaded=false;pending=null;config={...defaults};readError='';
    const label=$('role210');if(label){for(const attr of ['id','role','tabindex','title'])label.removeAttribute(attr);label.onclick=label.onkeydown=null}$('roleBox210')?.remove();
    $('settings210').replaceChildren();$('protect210').replaceChildren();
    window.AdminTier1V206?.clear();
@@ -16,13 +16,17 @@ window.Desk210=(()=>{
    if(loaded)return true;
    if(pending)return pending;
    const token=version;
+   readError='';
    pending=(async()=>{
     try{
       const snap=await doc('universalSettings','display').get();
       if(version!==token)return false;
       const data=snap.exists?snap.data():{};config={...defaults,...Object.fromEntries(Object.keys(defaults).filter(k=>k in data).map(k=>[k,data[k]]))};
       loaded=true;return true;
-    }catch{return false}
+    }catch(error){
+      if(version===token)readError=String(error?.code||'').split('/').pop();
+      return false;
+    }
    })();
    const ok=await pending;if(token===version)pending=null;return ok;
  }
@@ -87,7 +91,16 @@ window.Desk210=(()=>{
    if(!isSystemAdmin)return;
    const area=$(id),protect=id==='protect210';area.textContent='讀取中…';
    loaded=false;const ok=await load();if(!isSystemAdmin)return;
-   if(!ok){area.innerHTML='<div class="card">無法讀取設定，請確認連線及通用問卷 v2.10 規則。<button class="btn">重試</button></div>';area.querySelector('button').onclick=()=>settings(id);return}
+   if(!ok){
+     const message=readError==='permission-denied'
+       ? 'Firestore 拒絕讀取設定。請確認已在 Firebase 發布「通用問卷功能設定」規則。'
+       : readError==='unauthenticated'
+       ? '登入狀態已失效，請重新登入後再試。'
+       : '無法讀取設定，請確認網路連線後重試。';
+     area.innerHTML='<div class="card config210"><p role="alert">'+message+'</p><footer><button type="button" class="btn">重試</button></footer></div>';
+     area.querySelector('button').onclick=()=>settings(id);
+     return;
+   }
    const toggle=(key,title,desc)=>'<label class="setting210"><span><b>'+title+'</b><small>'+desc+'</small></span><input type="checkbox" name="'+key+'" '+(config[key]?'checked':'')+'></label>';
    const select=(key,title,opts)=>'<label class="setting210">'+title+'<select name="'+key+'">'+opts.map(([k,t])=>'<option '+(config[key]===k?'selected':'')+' value="'+k+'">'+t+'</option>').join('')+'</select></label>';
    const candidates=forms.filter(f=>!f.deleted);
