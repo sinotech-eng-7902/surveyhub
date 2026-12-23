@@ -27,9 +27,9 @@
   }
   function formatTime(r) {
     if (r?.submittedAtText) return r.submittedAtText;
-    if (typeof formatAnyDate === 'function' && r?.submittedAt) return formatAnyDate(r.submittedAt);
+
     const ms = responseTime(r);
-    return ms ? new Date(ms).toLocaleString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '時間未紀錄';
+    return ms ? new Date(ms).toLocaleString('zh-TW', { timeZone:'Asia/Taipei',year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '時間未紀錄';
   }
   function eligibleForms() {
     if (typeof accessibleForms !== 'function') return [];
@@ -52,7 +52,7 @@
   }
   function rebuildRows() {
     const allowed = new Map(eligibleForms().map(f => [String(f.id), f]));
-    const cutoff = Date.now() - WINDOW_DAYS * 86400000;
+    const cutoff = Date.now() - Desk210.config().days * 86400000;
     const unique = new Map();
     snapshots.forEach(items => (items || []).forEach(r => { if (r?.id) unique.set(String(r.id), r); }));
     rows = [...unique.values()]
@@ -73,14 +73,15 @@
     const list = $('notificationListV206');
     if (!list) return;
     if (!rows.length) {
-      list.innerHTML = '<div class="notificationEmptyV206"><b>目前沒有通知</b><span>最近 30 天尚無新的問卷填寫紀錄。</span></div>';
+      list.innerHTML = '<div class="notificationEmptyV206"><b>目前沒有通知</b><span>最近 ' + Desk210.config().days + ' 天尚無新的問卷填寫紀錄。</span></div>';
       return;
     }
-    list.innerHTML = rows.map(item => {
+    list.innerHTML = rows.map((item,index) => {
       const r = item.response, f = item.form, unread = item.time > boundary;
-      const actor = [r.departmentName || r.respondentDepartment, r.memberName || r.respondentName].filter(Boolean).join(' ') || '匿名同仁';
-      return '<button class="notificationItemV206' + (unread ? ' unread' : '') + '" type="button" onclick="openUniversalNotificationV206(\'' + attr(r.formId) + '\',\'' + attr(r.id) + '\')"><strong>' + esc(f.title || '未命名問卷') + '</strong><span>' + esc(actor) + ' 送出了問卷</span><time>' + esc(formatTime(r)) + '</time></button>';
+      const actor = !formUsesMemberDatabaseV141(f)?'匿名填寫者':[r.departmentName || r.respondentDepartment, r.memberName || r.respondentName].filter(Boolean).join(' ') || '匿名同仁';
+      return '<button class="notificationItemV206' + (unread ? ' unread' : '') + '" type="button" data-index="' + index + '"><strong>' + esc(f.title || '未命名問卷') + '</strong><span>' + esc(actor) + ' 送出了問卷</span><time>' + esc(formatTime(r)) + '</time></button>';
     }).join('');
+    list.onclick=e=>{const b=e.target.closest('button[data-index]');if(!b)return;const target=rows[Number(b.dataset.index)]?.response;if(target)openUniversalNotificationV206(target.formId,target.id)};
   }
   function clearSubs() {
     unsubs.splice(0).forEach(fn => { try { fn(); } catch {} });
@@ -96,23 +97,23 @@
   function subscribe() {
     if (!uid() || !isAdmin || typeof col !== 'function') { clearSubs(); return; }
     const list = eligibleForms();
-    const sig = (isSystemAdmin ? 'sys:' : 'mgr:') + list.map(f => f.id).sort().join('|');
-    if (sig === subSignature) return;
+    const sig = uid()+':'+Desk210.config().days+':'+(isSystemAdmin ? 'sys:' : 'mgr:') + list.map(f => f.id).sort().join('|');
+    if (sig === subSignature){rebuildRows();renderList();return;}
     clearSubs();
-    subSignature = sig;
+    subSignature = sig;rows=[];renderList();updateBadge();
     if (!list.length) { rows = []; renderList(); updateBadge(); return; }
     const listen = (key, q) => {
       if (!q || typeof q.onSnapshot !== 'function') return;
       try {
         const unsub = q.onSnapshot(
-          snap => acceptSnap(key, snap),
+          snap => {if(sig===subSignature)acceptSnap(key, snap)},
           err => console.warn('notification listener skipped', key, err)
         );
         if (typeof unsub === 'function') unsubs.push(unsub);
       } catch (err) { console.warn('notification subscribe failed', key, err); }
     };
     if (isSystemAdmin && window.firebase?.firestore?.Timestamp?.fromDate) {
-      const cutoff = new Date(Date.now() - WINDOW_DAYS * 86400000);
+      const cutoff = new Date(Date.now() - Desk210.config().days * 86400000);
       try {
         const base = col('universalResponses');
         if (typeof base?.where === 'function' && typeof base?.orderBy === 'function') {
@@ -152,7 +153,7 @@
     panel.className = 'notificationPanelV206';
     panel.hidden = true;
     panel.setAttribute('aria-label', '通知紀錄');
-    panel.innerHTML = '<div class="notificationHeadV206"><div><h2>通知紀錄</h2><p>最近 30 天的問卷送出紀錄</p></div><button class="notificationCloseV206" type="button" onclick="closeNotificationBellV206()" aria-label="關閉">×</button></div><div id="notificationListV206" class="notificationListV206"></div>';
+    panel.innerHTML = '<div class="notificationHeadV206"><div><h2>通知紀錄</h2><p>最近 ' + Desk210.config().days + ' 天的問卷送出紀錄</p></div><button class="notificationCloseV206" type="button" onclick="closeNotificationBellV206()" aria-label="關閉">×</button></div><div id="notificationListV206" class="notificationListV206"></div>';
     document.body.appendChild(panel);
     renderList();
     updateBadge();
@@ -163,10 +164,10 @@
     if (!panel) return;
     if (!panel.hidden) { closeNotificationBellV206(); return; }
     const boundary = lastViewedMs;
-    renderList(boundary);
-    panel.hidden = false;
+    rebuildRows();renderList(boundary);
+    panel.querySelector('p').textContent='最近 '+Desk210.config().days+' 天的問卷送出紀錄';panel.hidden = false;
     bell?.setAttribute('aria-expanded', 'true');
-    saveReadState(Date.now());
+    if(rows.length)saveReadState(Date.now());
     updateBadge();
   };
   window.closeNotificationBellV206 = function () {
@@ -186,15 +187,23 @@
     row.classList.remove('notificationFocusEnterV206');
     void row.offsetWidth;
     row.classList.add('notificationFocusEnterV206');
+    if(scroll){const focus=focusedResponse;setTimeout(()=>{if(focusedResponse===focus){focusedResponse=null;row.classList.remove('notificationFocusV206','notificationFocusEnterV206')}},3500)}
     if (scroll) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return true;
   }
   window.openUniversalNotificationV206 = async function (formId, responseId) {
     closeNotificationBellV206();
+    if(!eligibleForms().some(f=>f.id===formId))return;
+    if($('editorPanel').classList.contains('active')&&formDirty){
+      if(!await confirmDiscardFormChangesV145())return;
+      formDirty=false;
+    }
     if (String(activeFormId || '') !== String(formId || '')) {
-      if (typeof selectForm === 'function') await selectForm(formId);
+      if (!await switchActiveFormV178(formId))return;
     }
     if (String(activeFormId || '') !== String(formId || '')) return;
+    resultDetailState.search='';resultDetailState.department='';
+    $('resultDetailTools')?.remove();
     focusedResponse = { formId: String(formId), responseId: String(responseId) };
     await showPanel('resultsPanel');
     if (typeof setResultViewV170 === 'function') {
@@ -287,6 +296,7 @@
           const cur = activeForm();
           if (!cur || !formUsesMemberDatabaseV141(cur)) return;
           await showPanel('progressPanel');
+          if ($('missingSearchV179')) $('missingSearchV179').value='';
           if ($('tracking200')) $('tracking200').value = 'missing';
           if ($('missingDepartmentFilter')) $('missingDepartmentFilter').value = '';
           if (typeof renderMissingMembers === 'function') renderMissingMembers(activeForm());
@@ -352,13 +362,14 @@
   }
 
   function refreshAll() {
-    if (isAdmin && uid()) {
+    if (isAdmin && uid() && Desk210.config().bell && Desk210.mode()!=='viewer' && (isSystemAdmin||eligibleForms().length)) {
+      if($('notificationBellV206'))$('notificationBellV206').parentElement.hidden=false;
       ensureBellUi();
       loadReadState();
       subscribe();
       updateBadge();
     } else {
-      clearSubs();
+      clear();
     }
     decorateDashboardMetrics();
     installInformationArchitecture();
@@ -399,7 +410,7 @@
   if (typeof logout === 'function') {
     const baseLogout = logout;
     logout = async function () {
-      closeNotificationBellV206();
+      Desk210.reset();
       clearSubs();
       loadedUid = '';
       rows = [];
@@ -408,5 +419,11 @@
   }
 
   setTimeout(refreshAll, 0);
-  window.AdminTier1V206 = { refreshAll, decorateDashboardMetrics, installInformationArchitecture };
+  function clear(){
+    clearSubs();rows=[];loadedUid='';lastViewedMs=0;focusedResponse=null;
+    closeNotificationBellV206();
+    $('notificationBellV206')?.parentElement.remove();
+    $('notificationPanelV206')?.remove();
+  }
+  window.AdminTier1V206 = { clear, refreshAll, decorateDashboardMetrics, installInformationArchitecture };
 })();

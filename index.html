@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>公司通用問卷調查系統 v2.05</title>
+  <title>公司通用問卷調查系統 v2.11</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
   <script src="js/xlsx.full.min.js"></script>
-  <link rel="stylesheet" href="css/app.css?v=2.05">
-<link rel="stylesheet" href="css/experience.css?v=2.05">
-<link rel="stylesheet" href="css/roster202.css?v=2.05"><link rel="stylesheet" href="css/admin203.css?v=2.05"></head>
+  <link rel="stylesheet" href="css/app.css?v=2.10">
+<link rel="stylesheet" href="css/experience.css?v=2.10">
+<link rel="stylesheet" href="css/roster202.css?v=2.11"><link rel="stylesheet" href="css/admin203.css?v=2.10"><link rel="stylesheet" href="css/desk210.css?v=2.10"></head>
 <body class="appBooting" aria-busy="true">
   <div id="appBootScreen" class="appBootScreen" role="status" aria-live="polite">
     <img src="assets/company-logo.png" alt="環興科技股份有限公司">
@@ -36,16 +36,26 @@
       <div class="topNavLinks">
         <button class="nav active" onclick="showPanel('dashboardPanel',this)">儀表板</button>
         <details id="surveyWorkNavGroup" class="navGroup topNavGroup">
-          <summary>問卷作業 <span class="navChevron topNavChevron"></span></summary>
+          <summary>問卷設定 <span class="navChevron topNavChevron"></span></summary>
           <div id="surveyWorkMenu" class="navMenu topNavMenu">
             <button class="nav" onclick="showPanel('formsPanel',this)">問卷管理</button>
+            <button class="nav" id="edit210" onclick="openEditFormSafely(activeFormId)">問卷編輯</button>
+          </div>
+        </details>
+        <details class="navGroup topNavGroup" id="resultsGroup210">
+          <summary>結果管理 <span class="navChevron topNavChevron"></span></summary>
+          <div class="navMenu topNavMenu">
             <button class="nav" onclick="showPanel('resultsPanel',this)">填寫結果</button>
             <button id="progressNav" class="nav" onclick="openMissingList(this)">填寫追蹤</button>
+            <button id="mail210" class="nav" onclick="closeTopNavGroups();openNotificationCenterV192('invite')">信件通知</button>
+            <button class="nav" onclick="Desk210.exportMenu()">資料匯出</button>
           </div>
         </details>
         <details id="systemManagementNavGroup" class="navGroup topNavGroup">
           <summary>系統管理 <span class="navChevron topNavChevron"></span></summary>
           <div class="navMenu topNavMenu">
+            <button class="nav" id="protectNav210" hidden onclick="showPanel('protect210',this)">前台防護</button>
+            <button class="nav" id="settingsNav210" hidden onclick="showPanel('settings210',this)">功能設定</button>
             <button id="reviewNav201" hidden class="nav" onclick="showPanel('review201',this)">系統紀錄</button>
               <button id="membersNav"  class="nav" onclick="showPanel('membersPanel',this)">人員管理</button>
             <button id="permissionsNav" class="nav" onclick="showPanel('permissionsPanel',this);loadFormManagers()">權限管理</button>
@@ -82,6 +92,7 @@
         </div>
       </section>
 
+      <section id="settings210" class="panel"></section><section id="protect210" class="panel"></section>
       <section id="review201" class="panel">
         <div class="card">
           <div class="logHead204"><div><h2>操作與登入紀錄</h2><p>每次載入 30 筆，搜尋與匯出限已載入的紀錄。</p></div>
@@ -164,31 +175,32 @@
   </div>
   <div id="pageLoading" class="pageLoading" hidden><div>處理中…</div></div>
   <script src="js/config.js?v=1.58"></script>
-  <script src="js/modules/review.js?v=2.05"></script>
-  <script src="js/modules/roster202.js?v=2.05"></script>
-  <script src="js/app.js?v=2.05"></script>
-  <script src="js/app-guards.js?v=2.05"></script>
-  <script src="js/modules/form-schema.js?v=2.05"></script>
-  <script src="js/modules/notification-tools.js?v=2.05"></script>
-  <script src="js/modules/front-sections.js?v=2.05"></script>
-  <script src="js/modules/publish-workflow.js?v=2.05"></script>
-  <script src="js/modules/editor-drafts.js?v=2.05"></script>
-  <script src="js/modules/template-library.js?v=2.05"></script>
-  <script src="js/modules/conditional-notifications.js?v=2.05"></script>
-  <script src="js/modules/front-experience.js?v=2.05"></script>
-  <script src="js/modules/theme-studio.js?v=2.05"></script>
-  <script src="js/modules/theme-contrast.js?v=2.05"></script>
-  <script src="js/modules/front-theme-meta.js?v=2.05"></script>
-  <script src="js/modules/front-response-ux.js?v=2.05"></script>
-  <script src="js/modules/list-performance.js?v=2.05"></script>
-  <script src="js/modules/notification-center.js?v=2.05"></script>
-  <script src="js/modules/form-version-history.js?v=2.05"></script>
-  <script src="js/qrcode.js?v=2.05"></script>
-  <script src="js/modules/share-center.js?v=2.05"></script>
+  <script src="js/modules/review.js?v=2.10"></script>
+  <script src="js/modules/roster202.js?v=2.11"></script>
+  <script src="js/app.js?v=2.11"></script>
+  <script src="js/app-guards.js?v=2.10"></script>
+  <script src="js/modules/form-schema.js?v=2.10"></script>
+  <script src="js/modules/notification-tools.js?v=2.10"></script>
+  <script src="js/modules/front-sections.js?v=2.10"></script>
+  <script src="js/modules/publish-workflow.js?v=2.10"></script>
+  <script src="js/modules/editor-drafts.js?v=2.10"></script>
+  <script src="js/modules/template-library.js?v=2.10"></script>
+  <script src="js/modules/conditional-notifications.js?v=2.10"></script>
+  <script src="js/modules/front-experience.js?v=2.10"></script>
+  <script src="js/modules/theme-studio.js?v=2.10"></script>
+  <script src="js/modules/theme-contrast.js?v=2.10"></script>
+  <script src="js/modules/front-theme-meta.js?v=2.10"></script>
+  <script src="js/modules/front-response-ux.js?v=2.10"></script>
+  <script src="js/modules/list-performance.js?v=2.10"></script>
+  <script src="js/modules/notification-center.js?v=2.10"></script>
+  <script src="js/modules/form-version-history.js?v=2.10"></script>
+  <script src="js/qrcode.js?v=2.10"></script>
+  <script src="js/modules/share-center.js?v=2.10"></script>
   <button type="button" id="top200" hidden aria-label="回到頂端" title="回到頂端" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">↑</button>
-  <script src="js/modules/experience.js?v=2.05"></script>
-  <script src="js/modules/admin203.js?v=2.05"></script>
-  <script src="js/modules/admin-tier1.js?v=2.06"></script>
+  <script src="js/modules/experience.js?v=2.10"></script>
+  <script src="js/modules/admin203.js?v=2.10"></script>
+  <script src="js/modules/admin-tier1.js?v=2.10"></script>
+  <script src="js/modules/desk210.js?v=2.10"></script>
   <script>if(typeof window.startUniversalApp==='function')window.startUniversalApp();</script>
 </body>
 </html>

@@ -20,7 +20,11 @@ window.Roster202=(()=>{
   const tidy=v=>String(v??'').normalize('NFKC').trim();
   const no=v=>tidy(v).toUpperCase();
   const name=v=>tidy(v).replace(/\s+/g,' ');
-  const depts=rows=>[...new Set(rows.map(row=>row.department))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+  function orderedDepartments(rows,preferred){
+    const remaining=new Set(rows.map(row=>row.department).filter(Boolean));
+    const retained=Array.isArray(preferred)?preferred.filter(department=>remaining.delete(department)):[];
+    return [...retained,...remaining];
+  }
   async function idFor(fid,num,person){
     const bytes=new TextEncoder().encode(JSON.stringify([fid,num,person]));
     return 'p'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
@@ -102,13 +106,36 @@ window.Roster202=(()=>{
     return errors;
   }
   const button=(label,op,cls='')=>'<button type="button" class="btn '+cls+'" data-op="'+op+'">'+label+'</button>';
+  function renderDepartmentOrder(){
+    const filter=$('dep202'),selection=filter.value,order=draft.departmentOrder;
+    filter.innerHTML='<option value="">全部部門</option>'+order.map(dep=>'<option>'+esc(dep)+'</option>').join('');
+    if(order.includes(selection))filter.value=selection;
+    $('departmentOrderEmpty211').hidden=order.length>0;
+    $('departmentOrderList211').innerHTML=order.map((department,index)=>{
+      const move=(label,offset,disabled)=>'<button type="button" class="btn" data-op="moveDepartment" data-index="'+index+
+        '" data-offset="'+offset+'" aria-label="'+attr(label+' '+department)+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+      return '<li><div class="departmentOrderRow211"><span>'+esc(department)+'</span><div>'+move('上移',-1,index===0)+move('下移',1,index===order.length-1)+'</div></div></li>';
+    }).join('');
+  }
+  function moveDepartment(control){
+    const order=draft.departmentOrder,from=Number(control.dataset.index),offset=Number(control.dataset.offset),to=from+offset;
+    if(!Number.isInteger(from)||![-1,1].includes(offset)||from<0||from>=order.length||to<0||to>=order.length)return;
+    [order[from],order[to]]=[order[to],order[from]];
+    draft.dirty=true;
+    renderDepartmentOrder();
+    $('departmentOrderStatus211').textContent=order[to]+'已移到第 '+(to+1)+' 項。';
+    const row=$('departmentOrderList211').children[to];
+    const sameDirection=row.querySelector('[data-offset="'+offset+'"]:not(:disabled)');
+    (sameDirection||row.querySelector('button:not(:disabled)'))?.focus();
+    preview();
+  }
   function preview(){
     const area=$('list202');if(!draft||!area)return;
     const {rows}=draft,errors=issues(rows),dep=$('dep202').value,term=tidy($('search202').value).toLowerCase();
     const filtered=rows.map((v,i)=>({...v,i})).filter(v=>(!dep||dep===v.department)&&[v.name,v.employeeNo,v.department,v.companyEmail].join(' ').toLowerCase().includes(term));
     const pages=Math.max(1,Math.ceil(filtered.length/20));
     draft.page=Math.min(pages,Math.max(1,draft.page));
-    $('stats202').innerHTML=[['應填人數',rows.length],['參與部門',depts(rows).length],['待修正',errors.length]].map(([t,n])=>'<div><span>'+t+'</span><b>'+n+'</b></div>').join('');
+    $('stats202').innerHTML=[['應填人數',rows.length],['參與部門',draft.departmentOrder.length],['待修正',errors.length]].map(([t,n])=>'<div><span>'+t+'</span><b>'+n+'</b></div>').join('');
     $('error202').textContent=errors.slice(0,4).join('　')+(errors.length>4?'　另有 '+(errors.length-4)+' 項':'');
     $('apply202').disabled=!!errors.length||!rows.length||!draft.dirty;
     area.innerHTML=table(['部門','員編','姓名','Email','操作'],filtered.slice((draft.page-1)*20,draft.page*20).map(v=>'<tr>'+[v.department,v.employeeNo,v.name,v.companyEmail||'—'].map(t=>'<td>'+esc(t)+'</td>').join('')+'<td><div class="buttonRow">'+button('編輯','edit'+v.i)+button('移除','remove'+v.i)+'</div></td></tr>'),rows.length?'查無符合的人員':'請匯入 Excel 或新增人員')+'<div class="bar202"><span>共 '+filtered.length+' 人　'+draft.page+' / '+pages+' 頁</span>'+(draft.page>1?button('上一頁','back'):'')+(draft.page<pages?button('下一頁','next'):'')+'</div>';
@@ -116,8 +143,13 @@ window.Roster202=(()=>{
   function arrange(f){
     const area=$('formMembersBody');
     if(!valid(f)){area.textContent='專屬名單尚未載入，請重新整理。';return}
-    if(draft?.id!==f.id)draft={id:f.id,page:1,directory:!!f.directory202,rows:state.rows.slice()};
-    area.innerHTML='<div id="workspace202"><div class="bar202"><strong>問卷專屬名單</strong>'+button('下載範本','template')+button('新增人員','add')+button('匯入 Excel','import','primary')+'<input type="file" id="file202" accept=".xlsx,.xls" hidden></div><p>僅用於這份問卷。重新匯入會取代預覽內容，按儲存後才生效。已填者的部門、員編和姓名會保留。</p><label class="consent202"><input id="directory202" type="checkbox" '+(draft.directory?'checked':'')+'> 開放依部門下拉選擇員編與姓名</label><p>開啟後，持有連結者可查閱本次名單的部門、員編及姓名。Email 不公開。關閉時由同仁自行輸入。</p><div id="stats202" class="stats202"></div><div role="alert" id="error202"></div><div class="bar202"><div class="search200"><input type="search" id="search202" aria-label="搜尋部門、員編或姓名" placeholder=" " autocomplete="off"><span>搜尋部門、員編或姓名</span></div><select id="dep202" aria-label="篩選部門"><option value="">全部部門</option>'+depts(draft.rows).map(d=>'<option>'+esc(d)+'</option>').join('')+'</select></div><div id="list202"></div><div class="bar202">'+button('還原名單','reset')+'<button id="apply202" class="btn primary" data-op="save">儲存專屬名單</button></div></div>';
+    if(draft?.id!==f.id)draft={id:f.id,page:1,directory:!!f.directory202,rows:state.rows.slice(),departmentOrder:f.targetDepartments};
+    draft.departmentOrder=orderedDepartments(draft.rows,draft.departmentOrder);
+    area.innerHTML='<div id="workspace202"><div class="bar202"><strong>問卷專屬名單</strong>'+button('下載範本','template')+button('新增人員','add')+button('匯入 Excel','import','primary')+'<input type="file" id="file202" accept=".xlsx,.xls" hidden></div><p>僅用於這份問卷。重新匯入會取代預覽內容，按儲存後才生效。已填者的部門、員編和姓名會保留。</p><label class="consent202"><input id="directory202" type="checkbox" '+(draft.directory?'checked':'')+'> 開放依部門下拉選擇員編與姓名</label><p>開啟後，持有連結者可查閱本次名單的部門、員編及姓名。Email 不公開。關閉時由同仁自行輸入。</p><div id="stats202" class="stats202"></div><div role="alert" id="error202"></div><details id="departmentOrder211" class="departmentOrder211"><summary>部門順序</summary><p>使用上移、下移調整前台部門選單，按「儲存專屬名單」後生效。</p><p id="departmentOrderEmpty211">匯入名單或新增人員後即可排序。</p><ol id="departmentOrderList211" aria-label="部門顯示順序"></ol><div id="departmentOrderStatus211" class="departmentOrderStatus211" role="status"></div></details><div class="bar202"><div class="search200"><input type="search" id="search202" aria-label="搜尋部門、員編或姓名" placeholder=" " autocomplete="off"><span>搜尋部門、員編或姓名</span></div><select id="dep202" aria-label="篩選部門"><option value="">全部部門</option>'+'</select></div><div id="list202"></div><div class="bar202">'+button('還原名單','reset')+'<button id="apply202" class="btn primary" data-op="save">儲存專屬名單</button></div></div>';
+    const orderPanel=$('departmentOrder211'),orderSession=draft;
+    orderPanel.open=!!draft.orderOpen;
+    orderPanel.ontoggle=()=>{if(orderSession===draft)orderSession.orderOpen=orderPanel.open};
+    renderDepartmentOrder();
     $('directory202').onchange=ev=>{draft.directory=ev.target.checked;draft.dirty=true;preview()};
     $('search202').oninput=$('dep202').onchange=()=>{draft.page=1;preview()};
     $('file202').onchange=async ev=>{
@@ -136,11 +168,12 @@ window.Roster202=(()=>{
       }catch(err){notify(err.message,'error')}
     };
     $('workspace202').onclick=async ev=>{
-      const op=ev.target.closest('[data-op]')?.dataset.op;
+      const control=ev.target.closest('[data-op]'),op=control?.dataset.op;
       if(!op||activeFormId!==f.id||!draft||draft.busy)return;
       if(op==='import')return $('file202').click();
       if(op==='template')return XLSX.writeFile(memberWorkbook([{'部門':'行政部','員編':'0012','姓名':'範例人員','Email':''}]),'專屬名單範本.xlsx');
       if(op==='back'||op==='next'){draft.page+=op==='next'?1:-1;return preview()}
+      if(op==='moveDepartment')return moveDepartment(control);
       if(op==='save')return save(f);
       if(op==='reset'){if(await confirmDialog('捨棄尚未儲存的名單變更？','還原名單')&&activeFormId===f.id){draft=null;arrange(f)}return}
       const i=op==='add'?draft.rows.length:Number(op.match(/\d+/)[0]),v=draft.rows[i]||{};
@@ -179,7 +212,7 @@ window.Roster202=(()=>{
       const changed=old.rows.filter(v=>entries[v.id]?.department!==v.department);
       const data={entries,rev:old.rev+1};
       if(new TextEncoder().encode(JSON.stringify(data)).length>850000)throw Error('名單過大，請分成多份問卷。');
-      const patch={directory202:!!session.directory,privateCount:rows.length,privateRev:data.rev,targetDepartments:depts(rows)};
+      const patch={directory202:!!session.directory,privateCount:rows.length,privateRev:data.rev,targetDepartments:orderedDepartments(rows,session.departmentOrder)};
       await db.runTransaction(async tx=>{
         const formRef=doc('universalForms',f.id),snapshot=await tx.get(formRef),list=await tx.get(ref(f.id));
         if(!special(snapshot.data())||snapshot.data().deletingBy||(list.data()?.rev||0)!==old.rev||draft!==session||activeFormId!==f.id)throw Error('問卷或名單已變更，請重新整理後再操作。');
@@ -193,7 +226,7 @@ window.Roster202=(()=>{
         else if(f.directory202)tx.delete(dir);
         tx.set(ref(f.id),data);tx.update(formRef,patch);
       });
-      await Review201.record('儲存專屬名單',f.title,{roster:old.rows.length+' 人'},{roster:rows.length+' 人'},f.id);
+      await Review201.record('儲存專屬名單',f.title,{roster:old.rows.length+' 人',targetDepartments:f.targetDepartments},{roster:rows.length+' 人',targetDepartments:patch.targetDepartments},f.id);
       if(activeFormId!==f.id||state!==old)return;
       Object.assign(f,patch);state={...old,rev:data.rev,rows};draft=null;
       renderAdmin();arrange(f);toast('已儲存 '+rows.length+' 人，未更動系統名單','success');

@@ -121,7 +121,7 @@ var startNewFormRawV145=typeof startNewForm==='function'?startNewForm:null;
 var editFormRawV145=typeof editForm==='function'?editForm:null;
 var selectFormRawV145=typeof selectForm==='function'?selectForm:null;
 if(startNewFormRawV145){
-  openNewFormSafely=async function(button){
+  openNewFormSafely=async function(button){if(window.Desk210?.mode()==='viewer')return;
     var inEditor=document.querySelector('.panel.active')&&document.querySelector('.panel.active').id==='editorPanel';
     if(inEditor&&!await confirmDiscardFormChangesV145())return;
     formDirty=false;

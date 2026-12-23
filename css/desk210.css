@@ -1,0 +1,58 @@
+
+#admin [hidden]:is(.nav,.navGroup,.topRealtimeToolsV206),#admin[data-viewer=true] :is([onclick*="openNewFormSafely"],[onclick*="openNotificationCenter"],[onclick*="openAssistedFill"],[onclick*="duplicateForm"]){display:none!important}
+#role210{cursor:pointer;padding:4px;border-radius:8px}
+#role210:hover,#role210:focus-visible{background:#edf5ff}
+#role210 small:after{content:" ⌄"}
+#roleBox210{color:#11385e;border:0;padding:24px;border-radius:18px;width:min(92vw,510px);margin:auto;box-shadow:0 16px 70px #10264442}
+#roleBox210::backdrop{background:#12233f80}
+#roleBox210 header,.setting210,.config210 footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#roleBox210 h2,.config210 h2{margin:0;font-size:21px}
+#roleBox210 p,.config210 p,.choice210 small,.setting210 small{display:block;font-size:14px;line-height:1.7;color:#516887}
+.choice210{display:grid;grid-template-columns:1fr auto;gap:4px;text-align:left;margin-top:10px;width:100%;font:inherit;padding:16px;border-radius:13px;border:1px solid #d7e2f0;background:white;color:#163858;cursor:pointer}
+.choice210 small{grid-column:1/-1}
+.choice210 span{font-size:14px;color:#185790}
+.choice210[aria-pressed=true],.choice210:hover{background:#edf6ff;border-color:#276bd6}
+#admin .config210 h2:not(:first-child){margin-top:24px}
+.setting210,.public210 label{border-bottom:1px solid #e0e8f2;padding:15px 0;margin:0}
+#admin .setting210 input,#admin .public210 input{width:20px;height:20px;min-height:0;flex:none;accent-color:#1763c3}
+#admin .setting210 select{width:145px}
+.public210{max-height:300px;overflow:auto}
+#admin .public210 label{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.config210 footer{justify-content:flex-end;margin-top:20px}
+.ann210{padding:clamp(18px,3vw,40px);background:#eef5ff;color:#13355d;min-width:0;max-height:65vh;overflow:auto}
+.ann210 a{display:grid;gap:6px;padding:16px 0;color:#163858;text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid #d5e1ef}
+.ann210.cards a{background:white;border:1px solid #dae6f4;border-radius:14px;padding:18px;margin-bottom:12px}
+.ann210 a:hover{color:#1656bc}
+.ann210 small{color:#526984}
+.ann210 span{font-size:14px;color:#135bbe}
+#admin #resultsTable tr.notificationFocusV206 td{background:#fff4cf}
+@media(max-width:1050px){
+ #admin .topNavLinks{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:3px}
+ #admin .topNavLinks>.nav,#admin .topNavLinks>.topNavGroup>summary{padding:8px 2px;font-size:14px;justify-content:center}
+ #admin .topNavGroup:last-child .navMenu,#admin #resultsGroup210 .navMenu{right:0;left:auto}
+ #admin #role210{display:flex!important;flex-direction:column;max-width:130px}
+ #admin #role210 b{display:none}
+ #admin #role210 small{font-size:12px;white-space:nowrap}
+ #admin .topUserArea:has(#role210) .topUserIcon{display:none}
+}
+@media(max-width:610px){
+ #admin .topNavLinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #admin .topNavGroup:nth-child(2) .navMenu{right:0;left:auto}
+ #admin #resultsGroup210 .navMenu{left:0;right:auto}
+ #admin .topNav .ab{min-width:0;max-width:44vw}
+ #admin .topNav .ab img{max-width:100%;height:auto}
+}
+
+#admin .config210 label.setting210{display:flex!important;align-items:center;justify-content:space-between;margin:0;padding:16px 0}
+#admin .config210 .setting210 span{color:#12375b}
+#admin .config210 .setting210 small{margin-top:4px;font-weight:400}
+#admin .config210 .setting210 input[type=checkbox]{appearance:none!important;width:46px;height:26px;padding:0;min-height:0;border:0;border-radius:20px;background:#8799ae;cursor:pointer;position:relative}
+#admin .config210 .setting210 input:checked{background:#108358}
+#admin .config210 .setting210 input:before{content:"";position:absolute;background:#fff;width:20px;height:20px;left:3px;top:3px;border-radius:50%;transition:transform .16s}
+#admin .config210 .setting210 input:checked:before{transform:translateX(20px)}
+#admin .config210 .setting210 input:focus-visible{outline:3px solid #86aff8;outline-offset:3px}
+#admin #completionStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+#completionStats progress{display:block;width:85%;margin:8px auto 0;height:6px;accent-color:#128372}
+@media(max-width:760px){#admin #completionStats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#admin .topUserLabels b{overflow-wrap:anywhere}
+#admin #entries201 .logs204:has(th:nth-child(4):last-child) th{width:25%}

@@ -20,6 +20,7 @@ window.Review201=(()=>{
     if(!actor?.uid||!isAdmin)return;
     const collection=['登入','登出'].includes(action)?'universalLoginLogs':'universalAuditLogs';
     const payload={uid:actor.uid,email:actor.email||'',name:adminDisplayName()||actor.displayName||'',at:stamp(),action,title:String(title||'').slice(0,200),formId:id||'',before:brief(before),after:brief(after)};
+    if(collection==='universalLoginLogs')payload.after.role=$('adminUser')?.textContent||'後台帳號';
     if(batch){batch.set(col(collection).doc(),payload);return}
     try{await col(collection).add(payload)}
     catch(e){
@@ -78,12 +79,12 @@ window.Review201=(()=>{
   function filterRows(){
     const term=$('search204').value.trim().toLowerCase(),login=$('kind201').value==='login';
     visible=records.filter(row=>[row.when,row.name,row.email,row.title,row.action,row.changes].join(' ').toLowerCase().includes(term));
-    const headers=login?['時間','帳號／姓名','動作']:['時間','操作者','問卷／對象','功能／動作','異動內容'];
-    const body=visible.map(({when,name,email,title,action,html})=>{
+    const headers=login?['時間','帳號／姓名','動作','當時身分']:['時間','操作者','問卷／對象','功能／動作','異動內容'];
+    const body=visible.map(({when,name,email,title,action,html,changes})=>{
       const cells=[esc(when),'<b>'+esc(name||email||'—')+'</b>'+(name&&email&&name!==email?'<small>'+esc(email)+'</small>':'')];
       if(!login)cells.push(esc(title||'—'));
       cells.push('<strong class="'+(action==='登出'?'leave204':'')+'">'+esc(action||'—')+'</strong>');
-      if(!login)cells.push(html||'—');
+      cells.push(login?esc(changes||'—'):(html||'—'));
       return '<tr>'+cells.map((c,i)=>'<td data-caption="'+headers[i]+'">'+c+'</td>').join('')+'</tr>';
     }).join('');
     $('entries201').innerHTML='<table class="logs204"><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
@@ -94,7 +95,7 @@ window.Review201=(()=>{
     if(!isSystemAdmin||!visible.length||loading)return;
     const rows=visible.map(({when,name,email,action,title,changes})=>{
       const row={時間:when,姓名:name,帳號:email,動作:action};
-      if($('kind201').value==='audit')Object.assign(row,{'問卷／對象':title,異動內容:changes});
+      if($('kind201').value==='login')row.當時身分=changes||'—';else Object.assign(row,{'問卷／對象':title,異動內容:changes});
       return row;
     });
     const book=XLSX.utils.book_new(),sheet=XLSX.utils.json_to_sheet(rows);
@@ -120,7 +121,7 @@ window.Review201=(()=>{
         const item=d.data();
         const when=item.at?.toDate?.().toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'})||'—';
         const changes=Object.entries(labels).filter(([k])=>item.before?.[k]!==item.after?.[k]).map(([k,label])=>label+'：'+display(k,item.before?.[k])+' → '+display(k,item.after?.[k])).join('、');
-        records.push({when,name:item.name||'',email:item.email||'',action:item.action||'',title:item.title||'',changes,html:details(item)});
+        records.push({when,name:item.name||'',email:item.email||'',action:item.action||'',title:item.title||'',changes:type==='login'?item.after?.role||'':changes,html:details(item)});
         cursor=d;
       }
       $('more201').hidden=page.docs.length<=30;
