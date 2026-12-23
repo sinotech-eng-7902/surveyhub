@@ -33,7 +33,7 @@ window.Roster202=(()=>{
     return '<label>員編／姓名<select id="identityMember" required disabled><option value="">請先選擇部門</option></select></label>';
   }
   const employeeNumberOrder=new Intl.Collator('zh-Hant',{numeric:true});
-  function comparePersonOptions(a,b){
+  function compareByEmployeeNumber(a,b){
     const first=memberEmployeeNo(a),second=memberEmployeeNo(b);
     return Number(!first)-Number(!second)||employeeNumberOrder.compare(first,second)||
       first.localeCompare(second,'zh-Hant')||String(a.name||'').localeCompare(String(b.name||''),'zh-Hant');
@@ -54,7 +54,7 @@ window.Roster202=(()=>{
       }catch{if(select.run===run)select.innerHTML='<option value="">無法載入，請重新整理</option>';return}
     }else rows=targetMembersForForm(f);
     if(select.run!==run||activeFormId!==f.id)return;
-    rows=rows.filter(v=>v.active!==false&&memberDepartmentName(v)===dep).sort(comparePersonOptions);
+    rows=rows.filter(v=>v.active!==false&&memberDepartmentName(v)===dep).sort(compareByEmployeeNumber);
     const label=v=>[memberEmployeeNo(v),v.name].filter(Boolean).join('　');
     select.innerHTML='<option value="">'+(rows.length?'請選擇人員':'查無符合人員')+'</option>';
     rows.forEach(v=>{const item=new Option(label(v),v.id);item.profile={name:v.name,employeeNo:memberEmployeeNo(v)};select.add(item)});
@@ -138,7 +138,9 @@ window.Roster202=(()=>{
   function preview(){
     const area=$('list202');if(!draft||!area)return;
     const {rows}=draft,errors=issues(rows),dep=$('dep202').value,term=tidy($('search202').value).toLowerCase();
-    const filtered=rows.map((v,i)=>({...v,i})).filter(v=>(!dep||dep===v.department)&&[v.name,v.employeeNo,v.department,v.companyEmail].join(' ').toLowerCase().includes(term));
+    const filtered=rows.map((v,i)=>({...v,i}))
+      .filter(v=>(!dep||dep===v.department)&&[v.name,v.employeeNo,v.department,v.companyEmail].join(' ').toLowerCase().includes(term))
+      .sort(compareByEmployeeNumber);
     const pages=Math.max(1,Math.ceil(filtered.length/20));
     draft.page=Math.min(pages,Math.max(1,draft.page));
     $('stats202').innerHTML=[['應填人數',rows.length],['參與部門',draft.departmentOrder.length],['待修正',errors.length]].map(([t,n])=>'<div><span>'+t+'</span><b>'+n+'</b></div>').join('');
