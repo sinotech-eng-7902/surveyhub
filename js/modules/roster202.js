@@ -32,6 +32,12 @@ window.Roster202=(()=>{
   function comboMarkup(){
     return '<label>員編／姓名<select id="identityMember" required disabled><option value="">請先選擇部門</option></select></label>';
   }
+  const employeeNumberOrder=new Intl.Collator('zh-Hant',{numeric:true});
+  function comparePersonOptions(a,b){
+    const first=memberEmployeeNo(a),second=memberEmployeeNo(b);
+    return Number(!first)-Number(!second)||employeeNumberOrder.compare(first,second)||
+      first.localeCompare(second,'zh-Hant')||String(a.name||'').localeCompare(String(b.name||''),'zh-Hant');
+  }
   async function choices(dep){
     const f=activeForm(),select=$('identityMember');
     if(!select)return;
@@ -48,7 +54,7 @@ window.Roster202=(()=>{
       }catch{if(select.run===run)select.innerHTML='<option value="">無法載入，請重新整理</option>';return}
     }else rows=targetMembersForForm(f);
     if(select.run!==run||activeFormId!==f.id)return;
-    rows=rows.filter(v=>v.active!==false&&memberDepartmentName(v)===dep);
+    rows=rows.filter(v=>v.active!==false&&memberDepartmentName(v)===dep).sort(comparePersonOptions);
     const label=v=>[memberEmployeeNo(v),v.name].filter(Boolean).join('　');
     select.innerHTML='<option value="">'+(rows.length?'請選擇人員':'查無符合人員')+'</option>';
     rows.forEach(v=>{const item=new Option(label(v),v.id);item.profile={name:v.name,employeeNo:memberEmployeeNo(v)};select.add(item)});
